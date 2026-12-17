@@ -1,0 +1,541 @@
+<!DOCTYPE html><html lang="zh-Hant"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>藍圖賬 — 全台縣市補助地圖與比較</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'mondrian-blue': '#0B4F9C',
+        'on-mondrian-blue': '#FFFFFF',
+        'mondrian-blue-tint': '#ECF0FF',
+        'on-mondrian-blue-tint': '#001B3E',
+        'mondrian-red': '#C81E1E',
+        'on-mondrian-red': '#FFFFFF',
+        'mondrian-red-tint': '#FFEDEA',
+        'on-mondrian-red-tint': '#410002',
+        'mondrian-yellow': '#F2B705',
+        'on-mondrian-yellow': '#181C22',
+        'mondrian-yellow-tint': '#FFEFD4',
+        'on-mondrian-yellow-tint': '#251A00',
+        'ink-border': '#181C22',
+        'success': '#146C2E',
+        'on-success': '#FFFFFF',
+        'success-tint': '#E6F4EA',
+        'on-success-tint': '#0D3B18',
+        'light-primary': '#003875',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0B4F9C',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#B90E15',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFEDEA',
+        'light-on-secondary-container': '#410002',
+        'light-tertiary': '#4B3600',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDF9D',
+        'light-on-tertiary-container': '#251A00',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F9F9FF',
+        'light-on-background': '#181C22',
+        'light-surface': '#F9F9FF',
+        'light-surface-dim': '#D8DAE2',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F3FC',
+        'light-surface-container': '#ECEDF6',
+        'light-surface-container-high': '#E6E8F0',
+        'light-surface-container-highest': '#E0E2EA',
+        'light-on-surface': '#181C22',
+        'light-surface-variant': '#DFE2EF',
+        'light-on-surface-variant': '#424751',
+        'light-outline': '#737782',
+        'light-outline-variant': '#C2C6D3',
+        'light-inverse-surface': '#2D3037',
+        'light-inverse-on-surface': '#EFF0F9',
+        'light-inverse-primary': '#AAC7FF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&amp;family=Noto+Sans+TC:wght@400;500;700&amp;family=Red+Hat+Text:wght@600;700&amp;family=Source+Code+Pro:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    body { font-family: 'Instrument Sans', 'Noto Sans TC', sans-serif; }
+    .mondrian-shadow { box-shadow: 2px 2px 0px #181C22; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background">
+  <div class="min-h-[884px] max-w-md mx-auto bg-light-surface flex flex-col border-x border-light-outline-variant" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Shared App Header -->
+    <header class="sticky top-0 z-20 bg-light-surface-container-lowest border-b-2 border-ink-border px-page-margin py-3 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-sm border-2 border-ink-border bg-mondrian-blue flex items-center justify-center shrink-0 overflow-hidden" aria-hidden="true">
+          <svg viewBox="0 0 24 24" class="w-6 h-6" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="3" y="13" width="4" height="7" fill="#FFFFFF" stroke="#181C22" stroke-width="1.2"></rect>
+            <rect x="10" y="9" width="4" height="11" fill="#F2B705" stroke="#181C22" stroke-width="1.2"></rect>
+            <rect x="17" y="4" width="4" height="16" fill="#C81E1E" stroke="#181C22" stroke-width="1.2"></rect>
+            <path d="M3 9L10 5.5L17 2.5" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+        </div>
+        <div class="flex flex-col">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface leading-none">藍圖賬</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant mt-0.5">青年婚育補助指南</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <a href="../region-compare/RegionCompare.html" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-sm bg-mondrian-blue-tint text-on-mondrian-blue-tint border border-ink-border">
+          <span class="material-symbols-outlined text-[15px]" aria-hidden="true">location_on</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">台北市 · 新婚</span>
+        </a>
+        <a href="../notifications/Notifications.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="補助到期提醒" class="inline-flex items-center justify-center w-9 h-9 rounded bg-light-surface-container-lowest text-light-on-surface border-2 border-ink-border hover:bg-mondrian-yellow-tint transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[18px]">notifications</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin pt-gutter-lg pb-24 flex flex-col gap-gutter-lg">
+
+      <!-- View Switch Tabs -->
+      <div data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon">
+        <div role="tablist" aria-label="檢視模式" class="grid grid-cols-2 border-2 border-ink-border rounded bg-light-surface-container-lowest overflow-hidden">
+          <button role="tab" id="tab-map" aria-selected="true" aria-controls="panel-map" onclick="switchView(&#39;map&#39;)" class="view-tab py-2.5 px-3 bg-mondrian-blue text-on-mondrian-blue border-r-2 border-ink-border inline-flex items-center justify-center gap-1.5">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">map</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">全台地圖</span>
+          </button>
+          <a href="../city-comparison/CityComparison.html" role="tab" id="tab-compare" aria-selected="false" class="view-tab py-2.5 px-3 bg-light-surface-container-lowest text-light-on-surface inline-flex items-center justify-center gap-1.5 hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">compare_arrows</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">縣市比較</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Region Filter Chips -->
+      <div class="flex items-center gap-2 overflow-x-auto pb-1">
+        <button type="button" onclick="filterRegion(this, &#39;north&#39;)" aria-pressed="true" class="reg-chip shrink-0 px-3 py-1.5 rounded-sm bg-mondrian-blue text-on-mondrian-blue border-2 border-ink-border">
+          <span data-design-text-token="label-md" class="font-label text-label-md">北北基桃竹</span>
+        </button>
+        <button type="button" onclick="filterRegion(this, &#39;central&#39;)" aria-pressed="false" class="reg-chip shrink-0 px-3 py-1.5 rounded-sm bg-light-surface-container-lowest text-light-on-surface border border-ink-border">
+          <span data-design-text-token="label-md" class="font-label text-label-md">苗中彰投</span>
+        </button>
+        <button type="button" onclick="filterRegion(this, &#39;south&#39;)" aria-pressed="false" class="reg-chip shrink-0 px-3 py-1.5 rounded-sm bg-light-surface-container-lowest text-light-on-surface border border-ink-border">
+          <span data-design-text-token="label-md" class="font-label text-label-md">雲嘉南高屏</span>
+        </button>
+        <button type="button" onclick="filterRegion(this, &#39;east&#39;)" aria-pressed="false" class="reg-chip shrink-0 px-3 py-1.5 rounded-sm bg-light-surface-container-lowest text-light-on-surface border border-ink-border">
+          <span data-design-text-token="label-md" class="font-label text-label-md">宜花東離島</span>
+        </button>
+      </div>
+
+      <!-- Panel 1: Mondrian Interactive Taiwan Map -->
+      <section id="panel-map" role="tabpanel" aria-labelledby="tab-map" class="flex flex-col gap-gutter-md">
+        <div class="bg-light-surface-container-lowest rounded-md border-2 border-ink-border mondrian-shadow p-4 flex flex-col gap-3">
+          <div class="flex items-center justify-between">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">全台首年婚育補助地圖</h2>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">點擊縣市查看</span>
+          </div>
+
+          <!-- Interactive Taiwan SVG Map + Callout Badges -->
+          <div class="relative border-2 border-ink-border bg-mondrian-blue-tint rounded-sm p-2 overflow-hidden">
+            <svg viewBox="0 0 340 395" class="w-full h-auto block" role="img" aria-label="台灣各縣市婚育補助地圖">
+              <!-- Subtle Mondrian grid background lines -->
+              <line x1="170" y1="0" x2="170" y2="395" stroke="#D5DFEE" stroke-width="1"></line>
+              <line x1="0" y1="198" x2="340" y2="198" stroke="#D5DFEE" stroke-width="1"></line>
+
+              <!-- Taiwan County Polygons (traced to match Taiwan's true coastline) -->
+              <!-- 新北市 -->
+              <path data-map-region="north" onclick="selectCity(&#39;新北市&#39;, &#39;NT$ 138,000&#39;, &#39;$30,000&#39;, &#39;$5,000/月&#39;, &#39;設籍滿 10 個月&#39;)" d="M188,45 L203,35 L226,48 L256,64 L233,80 L205,78 L184,74 L178,56 Z" fill="#FFFFFF" stroke="#181C22" stroke-width="2" stroke-linejoin="round" class="cursor-pointer hover:opacity-85 transition-opacity"></path>
+              <!-- 台北市 (inland basin inside New Taipei) -->
+              <path data-map-region="north" onclick="selectCity(&#39;台北市&#39;, &#39;NT$ 146,000&#39;, &#39;$40,000&#39;, &#39;$6,500/月&#39;, &#39;設籍滿 10 個月&#39;)" d="M196,46 L213,44 L217,58 L200,62 L193,54 Z" fill="#0B4F9C" stroke="#181C22" stroke-width="2" stroke-linejoin="round" class="cursor-pointer hover:opacity-90 transition-opacity"></path>
+              <!-- 桃園市 -->
+              <path data-map-region="north" onclick="selectCity(&#39;桃園市&#39;, &#39;NT$ 168,000&#39;, &#39;$30,000&#39;, &#39;$5,200/月&#39;, &#39;設籍滿 6 個月 · 好孕專車&#39;)" d="M166,59 L188,45 L178,56 L184,74 L196,88 L175,96 L154,75 Z" fill="#F2B705" stroke="#181C22" stroke-width="2" stroke-linejoin="round" class="cursor-pointer hover:opacity-90 transition-opacity"></path>
+              <!-- 新竹縣市 -->
+              <path data-map-region="north" onclick="selectCity(&#39;新竹市&#39;, &#39;NT$ 152,000&#39;, &#39;$30,000&#39;, &#39;$5,000/月&#39;, &#39;設籍滿 1 年 · 凍卵補助&#39;)" d="M149,80 L154,75 L175,96 L196,88 L192,108 L164,116 L138,100 Z" fill="#FFFFFF" stroke="#181C22" stroke-width="2" stroke-linejoin="round" class="cursor-pointer hover:opacity-85 transition-opacity"></path>
+              <!-- 苗栗縣 -->
+              <path data-map-region="central" d="M131,105 L138,100 L164,116 L192,108 L184,126 L152,135 L118,132 Z" fill="#F4F5FA" stroke="#181C22" stroke-width="1.6" stroke-linejoin="round"></path>
+              <!-- 台中市 -->
+              <path data-map-region="central" onclick="selectCity(&#39;台中市&#39;, &#39;NT$ 134,000&#39;, &#39;$20,000&#39;, &#39;$4,000/月&#39;, &#39;設籍滿 6 個月 · 托育加碼&#39;)" d="M115,137 L118,132 L152,135 L184,126 L204,132 L192,152 L145,160 L106,154 Z" fill="#FFFFFF" stroke="#181C22" stroke-width="2" stroke-linejoin="round" class="cursor-pointer hover:opacity-85 transition-opacity"></path>
+              <!-- 彰化縣 -->
+              <path data-map-region="central" d="M103,160 L106,154 L140,159 L134,192 L92,188 L89,185 Z" fill="#F4F5FA" stroke="#181C22" stroke-width="1.6" stroke-linejoin="round"></path>
+              <!-- 南投縣 -->
+              <path data-map-region="central" d="M140,159 L192,152 L198,186 L184,218 L142,214 L134,192 Z" fill="#F4F5FA" stroke="#181C22" stroke-width="1.6" stroke-linejoin="round"></path>
+              <!-- 雲林嘉義 -->
+              <path data-map-region="south" d="M89,185 L134,192 L142,214 L152,232 L92,236 L86,214 Z" fill="#F4F5FA" stroke="#181C22" stroke-width="1.6" stroke-linejoin="round"></path>
+              <!-- 台南市 -->
+              <path data-map-region="south" onclick="selectCity(&#39;台南市&#39;, &#39;NT$ 126,000&#39;, &#39;$20,000&#39;, &#39;$3,600/月&#39;, &#39;設籍滿 6 個月&#39;)" d="M92,236 L146,232 L144,264 L112,274 L98,253 Z" fill="#FFFFFF" stroke="#181C22" stroke-width="2" stroke-linejoin="round" class="cursor-pointer hover:opacity-85 transition-opacity"></path>
+              <!-- 高雄市 -->
+              <path data-map-region="south" onclick="selectCity(&#39;高雄市&#39;, &#39;NT$ 144,000&#39;, &#39;$30,000&#39;, &#39;$4,000/月&#39;, &#39;設籍滿 1 年 · 坐月子到宅&#39;)" d="M112,274 L144,264 L152,232 L175,232 L174,258 L148,292 L134,302 L119,285 Z" fill="#C81E1E" stroke="#181C22" stroke-width="2" stroke-linejoin="round" class="cursor-pointer hover:opacity-90 transition-opacity"></path>
+              <!-- 屏東縣 -->
+              <path data-map-region="south" d="M134,302 L148,292 L166,294 L168,325 L159,355 L149,342 L142,307 Z" fill="#F4F5FA" stroke="#181C22" stroke-width="1.6" stroke-linejoin="round"></path>
+              <!-- 宜蘭縣 -->
+              <path data-map-region="east" d="M205,78 L233,80 L237,102 L228,118 L192,108 L196,88 Z" fill="#F4F5FA" stroke="#181C22" stroke-width="1.6" stroke-linejoin="round"></path>
+              <!-- 花蓮縣 -->
+              <path data-map-region="east" onclick="selectCity(&#39;花蓮縣&#39;, &#39;NT$ 122,000&#39;, &#39;$20,000&#39;, &#39;$3,000/月&#39;, &#39;設籍滿 6 個月&#39;)" d="M192,108 L228,118 L228,134 L216,189 L208,218 L184,218 L198,186 L192,152 L204,132 L184,126 Z" fill="#FFFFFF" stroke="#181C22" stroke-width="2" stroke-linejoin="round" class="cursor-pointer hover:opacity-85 transition-opacity"></path>
+              <!-- 台東縣 -->
+              <path data-map-region="east" onclick="selectCity(&#39;台東縣&#39;, &#39;NT$ 136,000&#39;, &#39;$40,000&#39;, &#39;$3,000/月&#39;, &#39;設籍滿 6 個月&#39;)" d="M184,218 L208,218 L202,243 L179,285 L168,325 L166,294 L148,292 L174,258 L175,232 Z" fill="#FFFFFF" stroke="#181C22" stroke-width="2" stroke-linejoin="round" class="cursor-pointer hover:opacity-85 transition-opacity"></path>
+
+              <!-- Offshore Islands (Penghu, Green Island, Orchid Island) -->
+              <g data-map-region="south">
+                <circle cx="58" cy="212" r="4" fill="#FFFFFF" stroke="#181C22" stroke-width="1.5"></circle>
+                <circle cx="65" cy="219" r="2.5" fill="#FFFFFF" stroke="#181C22" stroke-width="1.5"></circle>
+              </g>
+              <g data-map-region="east">
+                <circle cx="212" cy="296" r="2.5" fill="#FFFFFF" stroke="#181C22" stroke-width="1.5"></circle>
+                <circle cx="218" cy="336" r="3.5" fill="#FFFFFF" stroke="#181C22" stroke-width="1.5"></circle>
+              </g>
+
+              <!-- Leader Lines & Pin Dots -->
+              <line x1="78" y1="62" x2="170" y2="70" stroke="#181C22" stroke-width="1.3" stroke-dasharray="2.5 2"></line>
+              <circle cx="170" cy="70" r="3" fill="#181C22"></circle>
+
+              <line x1="78" y1="112" x2="158" y2="98" stroke="#181C22" stroke-width="1.3" stroke-dasharray="2.5 2"></line>
+              <circle cx="158" cy="98" r="3" fill="#181C22"></circle>
+
+              <line x1="78" y1="162" x2="144" y2="144" stroke="#181C22" stroke-width="1.3" stroke-dasharray="2.5 2"></line>
+              <circle cx="144" cy="144" r="3" fill="#181C22"></circle>
+
+              <line x1="78" y1="262" x2="118" y2="252" stroke="#181C22" stroke-width="1.3" stroke-dasharray="2.5 2"></line>
+              <circle cx="118" cy="252" r="3" fill="#181C22"></circle>
+
+              <line x1="78" y1="334" x2="142" y2="276" stroke="#181C22" stroke-width="1.3" stroke-dasharray="2.5 2"></line>
+              <circle cx="142" cy="276" r="3" fill="#FFFFFF" stroke="#181C22" stroke-width="1.5"></circle>
+
+              <line x1="258" y1="32" x2="205" y2="52" stroke="#181C22" stroke-width="1.3" stroke-dasharray="2.5 2"></line>
+              <circle cx="205" cy="52" r="3" fill="#FFFFFF" stroke="#181C22" stroke-width="1.5"></circle>
+
+              <line x1="258" y1="84" x2="230" y2="62" stroke="#181C22" stroke-width="1.3" stroke-dasharray="2.5 2"></line>
+              <circle cx="230" cy="62" r="3" fill="#181C22"></circle>
+
+              <line x1="258" y1="170" x2="206" y2="170" stroke="#181C22" stroke-width="1.3" stroke-dasharray="2.5 2"></line>
+              <circle cx="206" cy="170" r="3" fill="#181C22"></circle>
+
+              <line x1="258" y1="264" x2="180" y2="262" stroke="#181C22" stroke-width="1.3" stroke-dasharray="2.5 2"></line>
+              <circle cx="180" cy="262" r="3" fill="#181C22"></circle>
+            </svg>
+
+            <!-- Left Callout Badges (West Coast) -->
+            <button type="button" data-city-btn="桃園市" data-map-region="north" onclick="selectCity(&#39;桃園市&#39;, &#39;NT$ 168,000&#39;, &#39;$30,000&#39;, &#39;$5,200/月&#39;, &#39;設籍滿 6 個月 · 好孕專車&#39;)" class="absolute left-2 top-8 bg-mondrian-yellow text-on-mondrian-yellow border-2 border-ink-border rounded-sm px-2 py-1 text-left ring-2 ring-ink-border mondrian-shadow">
+              <div class="flex items-center gap-1">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">桃園市</span>
+                <span class="material-symbols-outlined text-[12px]" aria-hidden="true">star</span>
+              </div>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums block leading-tight">$16.8萬</span>
+            </button>
+
+            <button type="button" data-city-btn="新竹市" data-map-region="north" onclick="selectCity(&#39;新竹市&#39;, &#39;NT$ 152,000&#39;, &#39;$30,000&#39;, &#39;$5,000/月&#39;, &#39;設籍滿 1 年 · 凍卵補助&#39;)" class="absolute left-2 top-24 bg-light-surface-container-lowest text-light-on-surface border border-ink-border rounded-sm px-2 py-1 text-left hover:bg-mondrian-blue-tint">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm block">新竹市</span>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-mondrian-blue tabular-nums block leading-tight">$15.2萬</span>
+            </button>
+
+            <button type="button" data-city-btn="台中市" data-map-region="central" onclick="selectCity(&#39;台中市&#39;, &#39;NT$ 134,000&#39;, &#39;$20,000&#39;, &#39;$4,000/月&#39;, &#39;設籍滿 6 個月 · 托育加碼&#39;)" class="absolute left-2 top-40 bg-light-surface-container-lowest text-light-on-surface border border-ink-border rounded-sm px-2 py-1 text-left hover:bg-mondrian-blue-tint">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm block">台中市</span>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-mondrian-blue tabular-nums block leading-tight">$13.4萬</span>
+            </button>
+
+            <button type="button" data-city-btn="台南市" data-map-region="south" onclick="selectCity(&#39;台南市&#39;, &#39;NT$ 126,000&#39;, &#39;$20,000&#39;, &#39;$3,600/月&#39;, &#39;設籍滿 6 個月&#39;)" class="absolute left-2 bottom-20 bg-light-surface-container-lowest text-light-on-surface border border-ink-border rounded-sm px-2 py-1 text-left hover:bg-mondrian-blue-tint">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm block">台南市</span>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-mondrian-blue tabular-nums block leading-tight">$12.6萬</span>
+            </button>
+
+            <button type="button" data-city-btn="高雄市" data-map-region="south" onclick="selectCity(&#39;高雄市&#39;, &#39;NT$ 144,000&#39;, &#39;$30,000&#39;, &#39;$4,000/月&#39;, &#39;設籍滿 1 年 · 坐月子到宅&#39;)" class="absolute left-2 bottom-3 bg-mondrian-red text-on-mondrian-red border-2 border-ink-border rounded-sm px-2 py-1 text-left">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm block">高雄市</span>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums block leading-tight">$14.4萬</span>
+            </button>
+
+            <!-- Right Callout Badges (North & East Coast) -->
+            <button type="button" data-city-btn="台北市" data-map-region="north" onclick="selectCity(&#39;台北市&#39;, &#39;NT$ 146,000&#39;, &#39;$40,000&#39;, &#39;$6,500/月&#39;, &#39;設籍滿 10 個月&#39;)" class="absolute right-2 top-3 bg-mondrian-blue text-on-mondrian-blue border-2 border-ink-border rounded-sm px-2 py-1 text-left">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm block">台北市</span>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums block leading-tight">$14.6萬</span>
+            </button>
+
+            <button type="button" data-city-btn="新北市" data-map-region="north" onclick="selectCity(&#39;新北市&#39;, &#39;NT$ 138,000&#39;, &#39;$30,000&#39;, &#39;$5,000/月&#39;, &#39;設籍滿 10 個月&#39;)" class="absolute right-2 top-16 bg-light-surface-container-lowest text-light-on-surface border border-ink-border rounded-sm px-2 py-1 text-left hover:bg-mondrian-blue-tint">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm block">新北市</span>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-mondrian-blue tabular-nums block leading-tight">$13.8萬</span>
+            </button>
+
+            <button type="button" data-city-btn="花蓮縣" data-map-region="east" onclick="selectCity(&#39;花蓮縣&#39;, &#39;NT$ 122,000&#39;, &#39;$20,000&#39;, &#39;$3,000/月&#39;, &#39;設籍滿 6 個月&#39;)" class="absolute right-2 top-40 bg-light-surface-container-lowest text-light-on-surface border border-ink-border rounded-sm px-2 py-1 text-left hover:bg-mondrian-blue-tint">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm block">花蓮縣</span>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-mondrian-blue tabular-nums block leading-tight">$12.2萬</span>
+            </button>
+
+            <button type="button" data-city-btn="台東縣" data-map-region="east" onclick="selectCity(&#39;台東縣&#39;, &#39;NT$ 136,000&#39;, &#39;$40,000&#39;, &#39;$3,000/月&#39;, &#39;設籍滿 6 個月&#39;)" class="absolute right-2 bottom-20 bg-light-surface-container-lowest text-light-on-surface border border-ink-border rounded-sm px-2 py-1 text-left hover:bg-mondrian-blue-tint">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm block">台東縣</span>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-mondrian-blue tabular-nums block leading-tight">$13.6萬</span>
+            </button>
+          </div>
+
+          <!-- Legend -->
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-3 h-3 bg-mondrian-blue border border-ink-border inline-block"></span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">目前所在地</span>
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-3 h-3 bg-mondrian-yellow border border-ink-border inline-block"></span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">總額最高推薦</span>
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-3 h-3 bg-mondrian-red border border-ink-border inline-block"></span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">特色育兒福利</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Selected City Detail Card -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest rounded-md border-2 border-ink-border p-4 flex flex-col gap-3">
+          <header class="flex items-center justify-between gap-2">
+            <div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">已選取縣市</span>
+              <h3 id="selected-city-name" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">桃園市</h3>
+            </div>
+            <div class="text-right">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">首年預估可領</span>
+              <p id="selected-city-total" data-design-text-token="mono-lg" class="font-mono text-mono-lg text-mondrian-blue tabular-nums">NT$ 168,000</p>
+            </div>
+          </header>
+
+          <div class="grid grid-cols-2 gap-2 bg-light-surface-container-low p-3 rounded-sm border border-light-outline-variant">
+            <div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">第一胎生育獎勵</span>
+              <p id="selected-city-birth" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">$30,000</p>
+            </div>
+            <div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">新婚租屋補貼</span>
+              <p id="selected-city-rent" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">$5,200/月</p>
+            </div>
+          </div>
+
+          <p id="selected-city-note" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">設籍滿 6 個月 · 含好孕專車 $9,000</p>
+
+          <footer class="flex items-center gap-2 pt-1">
+            <a href="../relocation-calc/RelocationCalc.html" class="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded bg-mondrian-blue text-on-mondrian-blue border-2 border-ink-border mondrian-shadow">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">calculate</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">帶入搬遷條件試算</span>
+            </a>
+          </footer>
+        </article>
+      </section>
+
+      <!-- Panel 2: Side-by-side City Comparison (hidden by default) -->
+      <section id="panel-compare" role="tabpanel" aria-labelledby="tab-compare" class="hidden flex flex-col gap-gutter-md">
+        <div class="bg-light-surface-container-lowest rounded-md border-2 border-ink-border overflow-hidden">
+          <div class="grid grid-cols-3 bg-mondrian-blue text-on-mondrian-blue border-b-2 border-ink-border">
+            <div class="p-3 border-r border-ink-border">
+              <span data-design-text-token="label-md" class="font-label text-label-md">比較項目</span>
+            </div>
+            <div class="p-3 border-r border-ink-border text-center">
+              <span data-design-text-token="label-md" class="font-label text-label-md">台北市</span>
+            </div>
+            <div class="p-3 text-center bg-mondrian-yellow text-on-mondrian-yellow">
+              <span data-design-text-token="label-md" class="font-label text-label-md">桃園市</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 border-b border-light-outline-variant items-center">
+            <div class="p-3 border-r border-light-outline-variant">
+              <span data-design-text-token="label-md" class="font-label text-label-md">生育獎勵金</span>
+            </div>
+            <div class="p-3 border-r border-light-outline-variant text-center">
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums">$40,000</span>
+            </div>
+            <div class="p-3 text-center">
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums">$30,000</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 border-b border-light-outline-variant items-center">
+            <div class="p-3 border-r border-light-outline-variant">
+              <span data-design-text-token="label-md" class="font-label text-label-md">設籍門檻</span>
+            </div>
+            <div class="p-3 border-r border-light-outline-variant text-center">
+              <span data-design-text-token="body-md" class="font-body text-body-md">滿 10 個月</span>
+            </div>
+            <div class="p-3 text-center bg-mondrian-yellow-tint">
+              <span data-design-text-token="body-md" class="font-body text-body-md">滿 6 個月</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 border-b border-light-outline-variant items-center">
+            <div class="p-3 border-r border-light-outline-variant">
+              <span data-design-text-token="label-md" class="font-label text-label-md">產檢/好孕車資</span>
+            </div>
+            <div class="p-3 border-r border-light-outline-variant text-center">
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums">$8,000</span>
+            </div>
+            <div class="p-3 text-center bg-mondrian-yellow-tint">
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums">$9,000</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 items-center">
+            <div class="p-3 border-r border-light-outline-variant">
+              <span data-design-text-token="label-md" class="font-label text-label-md">平均兩房月租</span>
+            </div>
+            <div class="p-3 border-r border-light-outline-variant text-center text-mondrian-red">
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums">$32,000</span>
+            </div>
+            <div class="p-3 text-center text-success">
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums">$19,500</span>
+            </div>
+          </div>
+        </div>
+
+        <a href="../relocation-calc/RelocationCalc.html" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded bg-mondrian-blue text-on-mondrian-blue border-2 border-ink-border mondrian-shadow">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">calculate</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">完整試算搬遷後收支差額</span>
+        </a>
+      </section>
+
+    </main>
+
+    <!-- Shared Bottom Navigation -->
+    <nav aria-label="主要導覽" class="fixed bottom-0 left-0 right-0 max-w-md mx-auto z-30 bg-light-surface-container-lowest border-t-2 border-ink-border grid grid-cols-4">
+      <a href="../home-overview/HomeOverview.html" class="py-2.5 px-1 flex flex-col items-center justify-center gap-0.5 text-light-on-surface border-r border-light-outline-variant hover:bg-light-surface-container-low">
+        <span class="material-symbols-outlined text-[20px]">home</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">首頁</span>
+      </a>
+      <a href="../blueprint-ledger/BlueprintLedger.html" class="py-2.5 px-1 flex flex-col items-center justify-center gap-0.5 text-light-on-surface border-r border-light-outline-variant hover:bg-light-surface-container-low">
+        <span class="material-symbols-outlined text-[20px]">account_balance_wallet</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">藍圖賬本</span>
+      </a>
+      <a href="../subsidy-tracker/SubsidyTracker.html" class="py-2.5 px-1 flex flex-col items-center justify-center gap-0.5 text-light-on-surface border-r border-light-outline-variant hover:bg-light-surface-container-low">
+        <span class="material-symbols-outlined text-[20px]">checklist</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">補助清單</span>
+      </a>
+      <a href="../my-profile/MyProfile.html" class="py-2.5 px-1 flex flex-col items-center justify-center gap-0.5 text-light-on-surface hover:bg-light-surface-container-low">
+        <span class="material-symbols-outlined text-[20px]">person</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">我</span>
+      </a>
+    </nav>
+
+  </div>
+
+  <script>
+    function switchView(mode) {
+      const mapPanel = document.getElementById('panel-map');
+      const cmpPanel = document.getElementById('panel-compare');
+      const tabMap = document.getElementById('tab-map');
+      const tabCmp = document.getElementById('tab-compare');
+
+      if (mode === 'map') {
+        mapPanel.classList.remove('hidden');
+        cmpPanel.classList.add('hidden');
+        tabMap.classList.add('bg-mondrian-blue', 'text-on-mondrian-blue');
+        tabMap.classList.remove('bg-light-surface-container-lowest', 'text-light-on-surface');
+        tabCmp.classList.remove('bg-mondrian-blue', 'text-on-mondrian-blue');
+        tabCmp.classList.add('bg-light-surface-container-lowest', 'text-light-on-surface');
+      } else {
+        cmpPanel.classList.remove('hidden');
+        mapPanel.classList.add('hidden');
+        tabCmp.classList.add('bg-mondrian-blue', 'text-on-mondrian-blue');
+        tabCmp.classList.remove('bg-light-surface-container-lowest', 'text-light-on-surface');
+        tabMap.classList.remove('bg-mondrian-blue', 'text-on-mondrian-blue');
+        tabMap.classList.add('bg-light-surface-container-lowest', 'text-light-on-surface');
+      }
+    }
+
+    function filterRegion(btn, regionKey) {
+      document.querySelectorAll('.reg-chip').forEach(el => {
+        el.setAttribute('aria-pressed', 'false');
+        el.classList.remove('bg-mondrian-blue', 'text-on-mondrian-blue', 'border-2');
+        el.classList.add('bg-light-surface-container-lowest', 'text-light-on-surface', 'border');
+      });
+      btn.setAttribute('aria-pressed', 'true');
+      btn.classList.remove('bg-light-surface-container-lowest', 'text-light-on-surface', 'border');
+      btn.classList.add('bg-mondrian-blue', 'text-on-mondrian-blue', 'border-2');
+
+      document.querySelectorAll('[data-map-region]').forEach(el => {
+        if (!regionKey || regionKey === 'all' || el.dataset.mapRegion === regionKey) {
+          el.style.opacity = '1';
+        } else {
+          el.style.opacity = '0.35';
+        }
+      });
+    }
+
+    function selectCity(name, total, birth, rent, note) {
+      document.getElementById('selected-city-name').textContent = name;
+      document.getElementById('selected-city-total').textContent = total;
+      document.getElementById('selected-city-birth').textContent = birth;
+      document.getElementById('selected-city-rent').textContent = rent;
+      document.getElementById('selected-city-note').textContent = '設籍門檻：' + note;
+
+      document.querySelectorAll('[data-city-btn]').forEach(btn => {
+        if (btn.dataset.cityBtn === name) {
+          btn.classList.add('ring-2', 'ring-ink-border', 'mondrian-shadow');
+        } else {
+          btn.classList.remove('ring-2', 'ring-ink-border', 'mondrian-shadow');
+        }
+      });
+    }
+  </script>
+
+
+</body></html>

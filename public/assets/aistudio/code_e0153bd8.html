@@ -1,0 +1,342 @@
+<!DOCTYPE html><html lang="zh-Hant"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>藍圖賬 — 個人補助試算摘要</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'mondrian-blue': '#0B4F9C',
+        'on-mondrian-blue': '#FFFFFF',
+        'mondrian-blue-tint': '#ECF0FF',
+        'on-mondrian-blue-tint': '#001B3E',
+        'mondrian-red': '#C81E1E',
+        'on-mondrian-red': '#FFFFFF',
+        'mondrian-red-tint': '#FFEDEA',
+        'on-mondrian-red-tint': '#410002',
+        'mondrian-yellow': '#F2B705',
+        'on-mondrian-yellow': '#181C22',
+        'mondrian-yellow-tint': '#FFEFD4',
+        'on-mondrian-yellow-tint': '#251A00',
+        'ink-border': '#181C22',
+        'success': '#146C2E',
+        'on-success': '#FFFFFF',
+        'success-tint': '#E6F4EA',
+        'on-success-tint': '#0D3B18',
+        'light-primary': '#003875',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0B4F9C',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#B90E15',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFEDEA',
+        'light-on-secondary-container': '#410002',
+        'light-tertiary': '#4B3600',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDF9D',
+        'light-on-tertiary-container': '#251A00',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F9F9FF',
+        'light-on-background': '#181C22',
+        'light-surface': '#F9F9FF',
+        'light-surface-dim': '#D8DAE2',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F3FC',
+        'light-surface-container': '#ECEDF6',
+        'light-surface-container-high': '#E6E8F0',
+        'light-surface-container-highest': '#E0E2EA',
+        'light-on-surface': '#181C22',
+        'light-surface-variant': '#DFE2EF',
+        'light-on-surface-variant': '#424751',
+        'light-outline': '#737782',
+        'light-outline-variant': '#C2C6D3',
+        'light-inverse-surface': '#2D3037',
+        'light-inverse-on-surface': '#EFF0F9',
+        'light-inverse-primary': '#AAC7FF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&amp;family=Noto+Sans+TC:wght@400;500;700&amp;family=Red+Hat+Text:wght@600;700&amp;family=Source+Code+Pro:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    body { font-family: 'Instrument Sans', 'Noto Sans TC', sans-serif; }
+    .mondrian-shadow { box-shadow: 2px 2px 0px #181C22; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background">
+  <div class="min-h-[884px] max-w-md mx-auto bg-light-surface flex flex-col border-x border-light-outline-variant" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Contextual Header -->
+    <header class="sticky top-0 z-20 bg-light-surface-container-lowest border-b-2 border-ink-border px-page-margin py-3 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <a href="../my-profile-solo/MyProfileSolo.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="返回我（個人模式）" class="inline-flex items-center justify-center w-9 h-9 rounded bg-light-surface-container-lowest text-light-on-surface border-2 border-ink-border hover:bg-mondrian-yellow-tint transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[18px]">arrow_back</span>
+        </a>
+        <div class="flex flex-col">
+          <h1 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface leading-none">個人補助試算摘要</h1>
+          <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant mt-0.5">台北市 · 單身租屋 · 個人模式</p>
+        </div>
+      </div>
+
+      <button type="button" onclick="copySoloSummaryText()" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded bg-mondrian-blue text-on-mondrian-blue border-2 border-ink-border shrink-0">
+        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">share</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">分享摘要</span>
+      </button>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin pt-gutter-lg pb-24 flex flex-col gap-gutter-lg">
+
+      <!-- Inline Feedback Banner -->
+      <div id="copy-toast" hidden role="status" class="bg-success-tint text-on-success-tint rounded-md border-2 border-ink-border px-3.5 py-2.5 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">已複製個人試算摘要，可隨時貼上備忘</span>
+        </div>
+      </div>
+
+      <!-- Summary Hero Card -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-mondrian-blue text-on-mondrian-blue rounded-md border-2 border-ink-border mondrian-shadow p-4 flex flex-col gap-3">
+        <div class="flex items-center justify-between gap-2">
+          <span data-design-text-token="label-md" class="font-label text-label-md opacity-90">2026 個人試算報告</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm bg-mondrian-yellow text-on-mondrian-yellow px-2 py-0.5 rounded-sm border border-ink-border shrink-0">陳先生 · 個人模式</span>
+        </div>
+
+        <div class="flex flex-col gap-0.5">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm opacity-90">預估首年可領總額（台北市）</span>
+          <p data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile tabular-nums">NT$ 66,000</p>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2 pt-2 border-t border-light-outline-variant/40">
+          <div class="flex flex-col">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm opacity-80">租金補貼</span>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums">$43,200</span>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm opacity-80">職訓進修</span>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums">$18,000</span>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm opacity-80">青年津貼</span>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums">$4,800</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- City Comparison Brief -->
+      <section aria-label="縣市個人比較簡報" class="bg-light-surface-container-lowest rounded-md border-2 border-ink-border p-4 flex flex-col gap-3">
+        <div class="flex items-center justify-between gap-2">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">縣市比較簡報</h2>
+          <a href="../city-comparison-solo/CityComparisonSolo.html" data-design-text-token="label-sm" class="font-label text-label-sm text-mondrian-blue hover:underline shrink-0">切換縣市</a>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2 pb-2 border-b-2 border-ink-border">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">補助項目</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-mondrian-blue text-right">台北市（現居）</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface text-right">新北市（搬遷）</span>
+        </div>
+
+        <div class="flex flex-col divide-y divide-light-outline-variant">
+          <div class="py-2 grid grid-cols-3 items-center gap-2">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">單身租金補貼</span>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-mondrian-blue text-right tabular-nums">$3,600/月</span>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface text-right tabular-nums">$3,000/月</span>
+          </div>
+
+          <div class="py-2 grid grid-cols-3 items-center gap-2">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">青年職訓進修</span>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-mondrian-blue text-right tabular-nums">$18,000</span>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface text-right tabular-nums">$15,000</span>
+          </div>
+
+          <div class="py-2 grid grid-cols-3 items-center gap-2">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">青年就業獎勵</span>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface text-right tabular-nums">$20,000</span>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface text-right tabular-nums">$20,000</span>
+          </div>
+
+          <div class="pt-2 grid grid-cols-3 items-center gap-2">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">設籍門檻</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-success text-right">已滿 18 個月</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-mondrian-red text-right">需滿 6 個月</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Pre-Relocation Checklist -->
+      <section aria-label="個人遷戶前檢查表" class="bg-light-surface-container-lowest rounded-md border-2 border-ink-border p-4 flex flex-col gap-3">
+        <div class="flex items-center justify-between gap-2">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">遷戶前檢查表</h2>
+          <span id="checklist-count" data-design-text-token="label-sm" class="font-label text-label-sm bg-mondrian-yellow-tint text-on-mondrian-yellow-tint px-2 py-0.5 rounded-sm border border-ink-border tabular-nums">3 / 4 已確認</span>
+        </div>
+
+        <div class="flex flex-col divide-y divide-light-outline-variant">
+          <label class="py-2 flex items-start gap-2.5 cursor-pointer">
+            <input type="checkbox" checked onchange="updateChecklistCount()" class="checklist-item mt-0.5 w-4 h-4 rounded-sm border-2 border-ink-border text-mondrian-blue focus:ring-mondrian-blue">
+            <div class="flex flex-col">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">確認個人設籍天數</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">台北市已連續設籍 18 個月，符合地方補助資格</span>
+            </div>
+          </label>
+
+          <label class="py-2 flex items-start gap-2.5 cursor-pointer">
+            <input type="checkbox" checked onchange="updateChecklistCount()" class="checklist-item mt-0.5 w-4 h-4 rounded-sm border-2 border-ink-border text-mondrian-blue focus:ring-mondrian-blue">
+            <div class="flex flex-col">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">備齊身分證與電子戶籍謄本</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">已儲存於「常用證件與文件匣」</span>
+            </div>
+          </label>
+
+          <label class="py-2 flex items-start gap-2.5 cursor-pointer">
+            <input type="checkbox" checked onchange="updateChecklistCount()" class="checklist-item mt-0.5 w-4 h-4 rounded-sm border-2 border-ink-border text-mondrian-blue focus:ring-mondrian-blue">
+            <div class="flex flex-col">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">核對年收與所得門檻</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">年收 80 萬以下，符合 300 億元租金補貼條件</span>
+            </div>
+          </label>
+
+          <div class="pt-2 flex items-start justify-between gap-2">
+            <label class="flex items-start gap-2.5 cursor-pointer">
+              <input type="checkbox" onchange="updateChecklistCount()" class="checklist-item mt-0.5 w-4 h-4 rounded-sm border-2 border-ink-border text-mondrian-blue focus:ring-mondrian-blue">
+              <div class="flex flex-col">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">補齊房屋租賃契約書簽章頁</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-mondrian-red">送出 300 億元租金補貼前必備</span>
+              </div>
+            </label>
+            <a href="../document-vault/DocumentVault.html?mode=solo" data-design-text-token="label-sm" class="font-label text-label-sm text-mondrian-blue px-2 py-1 rounded-sm border border-ink-border bg-mondrian-blue-tint shrink-0">去補件</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Action Buttons -->
+      <section aria-label="摘要匯出操作" class="grid grid-cols-1 gap-gutter-sm">
+        <button type="button" onclick="copySoloSummaryText()" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full py-3 px-4 rounded bg-mondrian-blue text-on-mondrian-blue border-2 border-ink-border mondrian-shadow flex items-center justify-center gap-2">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">content_copy</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">複製完整試算摘要</span>
+        </button>
+
+        <a href="../relocation-calc-solo/RelocationCalcSolo.html" class="w-full py-2.5 px-4 rounded bg-mondrian-yellow text-on-mondrian-yellow border-2 border-ink-border flex items-center justify-center gap-2">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">calculate</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">調整個人搬遷試算條件</span>
+        </a>
+      </section>
+
+    </main>
+
+    <!-- Shared Bottom Navigation (Solo Mode) -->
+    <nav aria-label="主要導覽" class="fixed bottom-0 left-0 right-0 max-w-md mx-auto z-30 bg-light-surface-container-lowest border-t-2 border-ink-border grid grid-cols-4">
+      <a href="../home-solo/HomeSolo.html" class="py-2.5 px-1 flex flex-col items-center justify-center gap-0.5 text-light-on-surface border-r border-light-outline-variant hover:bg-light-surface-container-low">
+        <span class="material-symbols-outlined text-[20px]">home</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">首頁</span>
+      </a>
+      <a href="../blueprint-ledger-solo/BlueprintLedgerSolo.html" class="py-2.5 px-1 flex flex-col items-center justify-center gap-0.5 text-light-on-surface border-r border-light-outline-variant hover:bg-light-surface-container-low">
+        <span class="material-symbols-outlined text-[20px]">account_balance_wallet</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">藍圖賬本</span>
+      </a>
+      <a href="../subsidy-tracker-solo/SubsidyTrackerSolo.html" class="py-2.5 px-1 flex flex-col items-center justify-center gap-0.5 text-light-on-surface border-r border-light-outline-variant hover:bg-light-surface-container-low">
+        <span class="material-symbols-outlined text-[20px]">checklist</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">補助清單</span>
+      </a>
+      <a href="../my-profile-solo/MyProfileSolo.html" aria-current="page" class="py-2.5 px-1 flex flex-col items-center justify-center gap-0.5 bg-mondrian-blue text-on-mondrian-blue">
+        <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;">person</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">我</span>
+      </a>
+    </nav>
+
+  </div>
+
+  <script>
+    function updateChecklistCount() {
+      var items = document.querySelectorAll('.checklist-item');
+      var checked = 0;
+      items.forEach(function (item) {
+        if (item.checked) checked++;
+      });
+      var badge = document.getElementById('checklist-count');
+      if (badge) {
+        badge.textContent = checked + ' / ' + items.length + ' 已確認';
+      }
+    }
+
+    function copySoloSummaryText() {
+      var summary = '【藍圖賬｜個人補助試算摘要】\n陳先生（台北市 · 單身租屋 · 個人模式）\n預估首年可領總額：NT$ 66,000\n- 租金補貼：NT$ 43,200\n- 職訓進修：NT$ 18,000\n- 青年津貼：NT$ 4,800';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(summary).catch(function () {});
+      }
+      var toast = document.getElementById('copy-toast');
+      if (toast) {
+        toast.hidden = false;
+      }
+    }
+  </script>
+
+
+</body></html>

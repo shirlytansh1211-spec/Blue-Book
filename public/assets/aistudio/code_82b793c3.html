@@ -1,0 +1,547 @@
+<!DOCTYPE html><html lang="zh-Hant"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>藍圖賬 — 縣市補助自由比較</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'mondrian-blue': '#0B4F9C',
+        'on-mondrian-blue': '#FFFFFF',
+        'mondrian-blue-tint': '#ECF0FF',
+        'on-mondrian-blue-tint': '#001B3E',
+        'mondrian-red': '#C81E1E',
+        'on-mondrian-red': '#FFFFFF',
+        'mondrian-red-tint': '#FFEDEA',
+        'on-mondrian-red-tint': '#410002',
+        'mondrian-yellow': '#F2B705',
+        'on-mondrian-yellow': '#181C22',
+        'mondrian-yellow-tint': '#FFEFD4',
+        'on-mondrian-yellow-tint': '#251A00',
+        'ink-border': '#181C22',
+        'success': '#146C2E',
+        'on-success': '#FFFFFF',
+        'success-tint': '#E6F4EA',
+        'on-success-tint': '#0D3B18',
+        'light-primary': '#003875',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0B4F9C',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#B90E15',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFEDEA',
+        'light-on-secondary-container': '#410002',
+        'light-tertiary': '#4B3600',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDF9D',
+        'light-on-tertiary-container': '#251A00',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F9F9FF',
+        'light-on-background': '#181C22',
+        'light-surface': '#F9F9FF',
+        'light-surface-dim': '#D8DAE2',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F3FC',
+        'light-surface-container': '#ECEDF6',
+        'light-surface-container-high': '#E6E8F0',
+        'light-surface-container-highest': '#E0E2EA',
+        'light-on-surface': '#181C22',
+        'light-surface-variant': '#DFE2EF',
+        'light-on-surface-variant': '#424751',
+        'light-outline': '#737782',
+        'light-outline-variant': '#C2C6D3',
+        'light-inverse-surface': '#2D3037',
+        'light-inverse-on-surface': '#EFF0F9',
+        'light-inverse-primary': '#AAC7FF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&amp;family=Noto+Sans+TC:wght@400;500;700&amp;family=Red+Hat+Text:wght@600;700&amp;family=Source+Code+Pro:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    body { font-family: 'Instrument Sans', 'Noto Sans TC', sans-serif; }
+    .mondrian-shadow { box-shadow: 2px 2px 0px #181C22; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background">
+  <div class="min-h-[884px] max-w-md mx-auto bg-light-surface flex flex-col border-x border-light-outline-variant" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Shared App Header -->
+    <header class="sticky top-0 z-20 bg-light-surface-container-lowest border-b-2 border-ink-border px-page-margin py-3 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-sm border-2 border-ink-border bg-mondrian-blue flex items-center justify-center shrink-0 overflow-hidden" aria-hidden="true">
+          <svg viewBox="0 0 24 24" class="w-6 h-6" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="3" y="13" width="4" height="7" fill="#FFFFFF" stroke="#181C22" stroke-width="1.2"></rect>
+            <rect x="10" y="9" width="4" height="11" fill="#F2B705" stroke="#181C22" stroke-width="1.2"></rect>
+            <rect x="17" y="4" width="4" height="16" fill="#C81E1E" stroke="#181C22" stroke-width="1.2"></rect>
+            <path d="M3 9L10 5.5L17 2.5" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+        </div>
+        <div class="flex flex-col">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface leading-none">藍圖賬</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant mt-0.5">青年婚育補助指南</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <a href="../region-compare/RegionCompare.html" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-sm bg-mondrian-blue-tint text-on-mondrian-blue-tint border border-ink-border">
+          <span class="material-symbols-outlined text-[15px]" aria-hidden="true">location_on</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">台北市 · 新婚</span>
+        </a>
+        <a href="../notifications/Notifications.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="補助到期提醒" class="inline-flex items-center justify-center w-9 h-9 rounded bg-light-surface-container-lowest text-light-on-surface border-2 border-ink-border hover:bg-mondrian-yellow-tint transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[18px]">notifications</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin pt-gutter-lg pb-24 flex flex-col gap-gutter-lg">
+
+      <!-- View Switch Tabs -->
+      <div data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon">
+        <div role="tablist" aria-label="檢視模式" class="grid grid-cols-2 border-2 border-ink-border rounded bg-light-surface-container-lowest overflow-hidden">
+          <a href="../region-compare/RegionCompare.html" role="tab" aria-selected="false" class="py-2.5 px-3 bg-light-surface-container-lowest text-light-on-surface border-r-2 border-ink-border inline-flex items-center justify-center gap-1.5 hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">map</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">全台地圖</span>
+          </a>
+          <a href="../city-comparison/CityComparison.html" role="tab" aria-selected="true" class="py-2.5 px-3 bg-mondrian-blue text-on-mondrian-blue inline-flex items-center justify-center gap-1.5">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">compare_arrows</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">縣市比較</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Dual City Picker -->
+      <section aria-label="選擇比較縣市" class="bg-light-surface-container-lowest rounded-md border-2 border-ink-border mondrian-shadow p-4 flex flex-col gap-3">
+        <div class="flex items-center justify-between gap-2">
+          <h1 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">自選兩縣市並排對照</h1>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">即時試算差異</span>
+        </div>
+
+        <div class="grid grid-cols-[1fr_auto_1fr] items-end gap-2">
+          <div class="flex flex-col gap-1">
+            <label for="city-a-select" data-design-text-token="label-sm" class="font-label text-label-sm text-mondrian-blue">縣市 A（基準）</label>
+            <select id="city-a-select" onchange="updateComparison()" class="w-full rounded-sm border-2 border-ink-border bg-mondrian-blue-tint text-on-mondrian-blue-tint font-label text-label-md py-2 px-2">
+              <option value="keelung">基隆市</option>
+              <option value="taipei" selected>台北市</option>
+              <option value="newtaipei">新北市</option>
+              <option value="taoyuan">桃園市</option>
+              <option value="hsinchu">新竹市</option>
+              <option value="hsinchucounty">新竹縣</option>
+              <option value="miaoli">苗栗縣</option>
+              <option value="taichung">台中市</option>
+              <option value="changhua">彰化縣</option>
+              <option value="nantou">南投縣</option>
+              <option value="yunlin">雲林縣</option>
+              <option value="chiayi">嘉義市</option>
+              <option value="chiayicounty">嘉義縣</option>
+              <option value="tainan">台南市</option>
+              <option value="kaohsiung">高雄市</option>
+              <option value="pingtung">屏東縣</option>
+              <option value="yilan">宜蘭縣</option>
+              <option value="hualien">花蓮縣</option>
+              <option value="taitung">台東縣</option>
+              <option value="penghu">澎湖縣</option>
+              <option value="kinmen">金門縣</option>
+              <option value="lienchiang">連江縣</option>
+            </select>
+          </div>
+
+          <button type="button" onclick="swapCities()" aria-label="互換比較縣市" class="w-9 h-9 rounded-sm bg-light-surface-container-low text-light-on-surface border-2 border-ink-border flex items-center justify-center hover:bg-mondrian-yellow-tint transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">swap_horiz</span>
+          </button>
+
+          <div class="flex flex-col gap-1">
+            <label for="city-b-select" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">縣市 B（目標）</label>
+            <select id="city-b-select" onchange="updateComparison()" class="w-full rounded-sm border-2 border-ink-border bg-mondrian-yellow-tint text-on-mondrian-yellow-tint font-label text-label-md py-2 px-2">
+              <option value="keelung">基隆市</option>
+              <option value="taipei">台北市</option>
+              <option value="newtaipei">新北市</option>
+              <option value="taoyuan" selected>桃園市</option>
+              <option value="hsinchu">新竹市</option>
+              <option value="hsinchucounty">新竹縣</option>
+              <option value="miaoli">苗栗縣</option>
+              <option value="taichung">台中市</option>
+              <option value="changhua">彰化縣</option>
+              <option value="nantou">南投縣</option>
+              <option value="yunlin">雲林縣</option>
+              <option value="chiayi">嘉義市</option>
+              <option value="chiayicounty">嘉義縣</option>
+              <option value="tainan">台南市</option>
+              <option value="kaohsiung">高雄市</option>
+              <option value="pingtung">屏東縣</option>
+              <option value="yilan">宜蘭縣</option>
+              <option value="hualien">花蓮縣</option>
+              <option value="taitung">台東縣</option>
+              <option value="penghu">澎湖縣</option>
+              <option value="kinmen">金門縣</option>
+              <option value="lienchiang">連江縣</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Summary Difference Banner -->
+        <div class="bg-mondrian-yellow text-on-mondrian-yellow rounded-sm border-2 border-ink-border p-3 flex items-center justify-between gap-2">
+          <div class="flex flex-col">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">首年補助＋房租綜合優勢</span>
+            <p id="summary-headline" data-design-text-token="title-md" class="font-title text-title-md">桃園市每年多省 NT$ 172,000</p>
+          </div>
+          <span class="material-symbols-outlined text-[24px] shrink-0" aria-hidden="true">trending_up</span>
+        </div>
+      </section>
+
+      <!-- Side-by-Side Comparison Table -->
+      <section aria-label="補助與生活成本比較表" class="bg-light-surface-container-lowest rounded-md border-2 border-ink-border overflow-hidden">
+        <div class="grid grid-cols-3 bg-mondrian-blue text-on-mondrian-blue border-b-2 border-ink-border">
+          <div class="p-3 border-r border-ink-border">
+            <span data-design-text-token="label-md" class="font-label text-label-md">比較項目</span>
+          </div>
+          <div class="p-3 border-r border-ink-border text-center">
+            <span id="col-a-name" data-design-text-token="label-md" class="font-label text-label-md">台北市</span>
+          </div>
+          <div class="p-3 text-center bg-mondrian-yellow text-on-mondrian-yellow">
+            <span id="col-b-name" data-design-text-token="label-md" class="font-label text-label-md">桃園市</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 border-b border-light-outline-variant items-center">
+          <div class="p-3 border-r border-light-outline-variant">
+            <span data-design-text-token="label-md" class="font-label text-label-md">首年補助總額</span>
+          </div>
+          <div class="p-3 border-r border-light-outline-variant text-center">
+            <span id="a-total" data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums">$146,000</span>
+          </div>
+          <div class="p-3 text-center bg-mondrian-yellow-tint">
+            <span id="b-total" data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums">$168,000</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 border-b border-light-outline-variant items-center">
+          <div class="p-3 border-r border-light-outline-variant">
+            <span data-design-text-token="label-md" class="font-label text-label-md">第一胎生育金</span>
+          </div>
+          <div class="p-3 border-r border-light-outline-variant text-center">
+            <span id="a-birth" data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums">$40,000</span>
+          </div>
+          <div class="p-3 text-center">
+            <span id="b-birth" data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums">$30,000</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 border-b border-light-outline-variant items-center">
+          <div class="p-3 border-r border-light-outline-variant">
+            <span data-design-text-token="label-md" class="font-label text-label-md">設籍門檻</span>
+          </div>
+          <div class="p-3 border-r border-light-outline-variant text-center">
+            <span id="a-residency" data-design-text-token="body-md" class="font-body text-body-md">滿 10 個月</span>
+          </div>
+          <div class="p-3 text-center bg-mondrian-yellow-tint">
+            <span id="b-residency" data-design-text-token="body-md" class="font-body text-body-md">滿 6 個月</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 border-b border-light-outline-variant items-center">
+          <div class="p-3 border-r border-light-outline-variant">
+            <span data-design-text-token="label-md" class="font-label text-label-md">新婚租屋補貼</span>
+          </div>
+          <div class="p-3 border-r border-light-outline-variant text-center">
+            <span id="a-rent-sub" data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums">$6,500/月</span>
+          </div>
+          <div class="p-3 text-center">
+            <span id="b-rent-sub" data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums">$5,200/月</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 border-b border-light-outline-variant items-center">
+          <div class="p-3 border-r border-light-outline-variant">
+            <span data-design-text-token="label-md" class="font-label text-label-md">產檢／乘車金</span>
+          </div>
+          <div class="p-3 border-r border-light-outline-variant text-center">
+            <span id="a-transit" data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums">$8,000</span>
+          </div>
+          <div class="p-3 text-center bg-mondrian-yellow-tint">
+            <span id="b-transit" data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums">$9,000</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 items-center">
+          <div class="p-3 border-r border-light-outline-variant">
+            <span data-design-text-token="label-md" class="font-label text-label-md">平均兩房月租</span>
+          </div>
+          <div class="p-3 border-r border-light-outline-variant text-center text-mondrian-red">
+            <span id="a-market-rent" data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums">$32,000</span>
+          </div>
+          <div class="p-3 text-center text-success">
+            <span id="b-market-rent" data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums">$19,500</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Key Highlights Comparison -->
+      <section aria-label="兩縣市特色福利重點" class="grid grid-cols-2 gap-gutter-md">
+        <article class="bg-light-surface-container-lowest rounded-md border-2 border-ink-border p-3 flex flex-col gap-2">
+          <span id="card-a-badge" data-design-text-token="label-sm" class="font-label text-label-sm bg-mondrian-blue text-on-mondrian-blue px-2 py-0.5 rounded-sm self-start">台北市重點</span>
+          <ul id="card-a-notes" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant list-disc pl-4 space-y-1">
+            <li>北北基桃設籍年資可合併計算</li>
+            <li>準公托與友善托育補助穩定</li>
+          </ul>
+        </article>
+
+        <article class="bg-light-surface-container-lowest rounded-md border-2 border-ink-border p-3 flex flex-col gap-2">
+          <span id="card-b-badge" data-design-text-token="label-sm" class="font-label text-label-sm bg-mondrian-yellow text-on-mondrian-yellow px-2 py-0.5 rounded-sm border border-ink-border self-start">桃園市重點</span>
+          <ul id="card-b-notes" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant list-disc pl-4 space-y-1">
+            <li>設籍門檻低，搬遷滿 6 個月即可領</li>
+            <li>好孕專車 $9,000 加上兩房租金省最多</li>
+          </ul>
+        </article>
+      </section>
+
+      <!-- Primary CTA -->
+      <a href="../relocation-calc/RelocationCalc.html" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded bg-mondrian-blue text-on-mondrian-blue border-2 border-ink-border mondrian-shadow">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">calculate</span>
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">帶入兩縣市進行搬遷試算</span>
+      </a>
+
+    </main>
+
+    <!-- Shared Bottom Navigation -->
+    <nav aria-label="主要導覽" class="fixed bottom-0 left-0 right-0 max-w-md mx-auto z-30 bg-light-surface-container-lowest border-t-2 border-ink-border grid grid-cols-4">
+      <a href="../home-overview/HomeOverview.html" class="py-2.5 px-1 flex flex-col items-center justify-center gap-0.5 text-light-on-surface border-r border-light-outline-variant hover:bg-light-surface-container-low">
+        <span class="material-symbols-outlined text-[20px]">home</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">首頁</span>
+      </a>
+      <a href="../blueprint-ledger/BlueprintLedger.html" class="py-2.5 px-1 flex flex-col items-center justify-center gap-0.5 text-light-on-surface border-r border-light-outline-variant hover:bg-light-surface-container-low">
+        <span class="material-symbols-outlined text-[20px]">account_balance_wallet</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">藍圖賬本</span>
+      </a>
+      <a href="../subsidy-tracker/SubsidyTracker.html" class="py-2.5 px-1 flex flex-col items-center justify-center gap-0.5 text-light-on-surface border-r border-light-outline-variant hover:bg-light-surface-container-low">
+        <span class="material-symbols-outlined text-[20px]">checklist</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">補助清單</span>
+      </a>
+      <a href="../my-profile/MyProfile.html" class="py-2.5 px-1 flex flex-col items-center justify-center gap-0.5 text-light-on-surface hover:bg-light-surface-container-low">
+        <span class="material-symbols-outlined text-[20px]">person</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">我</span>
+      </a>
+    </nav>
+
+  </div>
+
+  <script>
+    const cityData = {
+      taipei: {
+        name: '台北市',
+        totalNum: 146000,
+        total: '$146,000',
+        birth: '$40,000',
+        residency: '滿 10 個月',
+        rentSub: '$6,500/月',
+        transit: '$8,000',
+        marketRentNum: 32000,
+        marketRent: '$32,000',
+        notes: ['北北基桃設籍年資可合併計算', '準公托與友善托育補助穩定']
+      },
+      newtaipei: {
+        name: '新北市',
+        totalNum: 138000,
+        total: '$138,000',
+        birth: '$30,000',
+        residency: '滿 10 個月',
+        rentSub: '$5,000/月',
+        transit: '$4,000',
+        marketRentNum: 23500,
+        marketRent: '$23,500',
+        notes: ['北北基桃設籍年資合併計算', '好孕專車電子乘車金方便']
+      },
+      taoyuan: {
+        name: '桃園市',
+        totalNum: 168000,
+        total: '$168,000',
+        birth: '$30,000',
+        residency: '滿 6 個月',
+        rentSub: '$5,200/月',
+        transit: '$9,000',
+        marketRentNum: 19500,
+        marketRent: '$19,500',
+        notes: ['設籍門檻低，搬遷滿 6 個月即可領', '好孕專車 $9,000 加上兩房租金省最多']
+      },
+      hsinchu: {
+        name: '新竹市',
+        totalNum: 152000,
+        total: '$152,000',
+        birth: '$30,000',
+        residency: '滿 1 年',
+        rentSub: '$5,000/月',
+        transit: '$6,000',
+        marketRentNum: 24000,
+        marketRent: '$24,000',
+        notes: ['25–40 歲女性享凍卵最高 $31,000', '不排富生育與托育加碼']
+      },
+      taichung: {
+        name: '台中市',
+        totalNum: 134000,
+        total: '$134,000',
+        birth: '$20,000',
+        residency: '滿 6 個月',
+        rentSub: '$4,000/月',
+        transit: '$6,000',
+        marketRentNum: 18500,
+        marketRent: '$18,500',
+        notes: ['設籍滿 180 日即可申辦', '送托準公共托嬰中心享月領加碼']
+      },
+      kaohsiung: {
+        name: '高雄市',
+        totalNum: 144000,
+        total: '$144,000',
+        birth: '$30,000',
+        residency: '滿 1 年',
+        rentSub: '$4,000/月',
+        transit: '$14,000',
+        marketRentNum: 17500,
+        marketRent: '$17,500',
+        notes: ['生育津貼可折抵到宅坐月子服務', '好孕乘車券最高 28 趟次補助']
+      }
+    };
+
+    function updateComparison() {
+      const selA = document.getElementById('city-a-select');
+      const selB = document.getElementById('city-b-select');
+      const keyA = selA.value;
+      const keyB = selB.value;
+      const nameA = selA.options[selA.selectedIndex].text;
+      const nameB = selB.options[selB.selectedIndex].text;
+      const a = cityData[keyA] || {
+        name: nameA,
+        totalNum: 126000,
+        total: '$126,000',
+        birth: '$20,000',
+        residency: '滿 6 個月',
+        rentSub: '$3,600/月',
+        transit: '$6,000',
+        marketRentNum: 16500,
+        marketRent: '$16,500',
+        notes: ['適用中央 300 億租金補貼與育兒津貼', '設籍條件依各縣市政府最新公告為準']
+      };
+      const b = cityData[keyB] || {
+        name: nameB,
+        totalNum: 126000,
+        total: '$126,000',
+        birth: '$20,000',
+        residency: '滿 6 個月',
+        rentSub: '$3,600/月',
+        transit: '$6,000',
+        marketRentNum: 16500,
+        marketRent: '$16,500',
+        notes: ['適用中央 300 億租金補貼與育兒津貼', '設籍條件依各縣市政府最新公告為準']
+      };
+
+      document.getElementById('col-a-name').textContent = a.name;
+      document.getElementById('a-total').textContent = a.total;
+      document.getElementById('a-birth').textContent = a.birth;
+      document.getElementById('a-residency').textContent = a.residency;
+      document.getElementById('a-rent-sub').textContent = a.rentSub;
+      document.getElementById('a-transit').textContent = a.transit;
+      document.getElementById('a-market-rent').textContent = a.marketRent;
+      document.getElementById('card-a-badge').textContent = a.name + '重點';
+      document.getElementById('card-a-notes').innerHTML = a.notes.map(n => '<li>' + n + '</li>').join('');
+
+      document.getElementById('col-b-name').textContent = b.name;
+      document.getElementById('b-total').textContent = b.total;
+      document.getElementById('b-birth').textContent = b.birth;
+      document.getElementById('b-residency').textContent = b.residency;
+      document.getElementById('b-rent-sub').textContent = b.rentSub;
+      document.getElementById('b-transit').textContent = b.transit;
+      document.getElementById('b-market-rent').textContent = b.marketRent;
+      document.getElementById('card-b-badge').textContent = b.name + '重點';
+      document.getElementById('card-b-notes').innerHTML = b.notes.map(n => '<li>' + n + '</li>').join('');
+
+      const netA = a.totalNum - a.marketRentNum * 12;
+      const netB = b.totalNum - b.marketRentNum * 12;
+      const diff = Math.abs(netB - netA);
+      if (netB > netA) {
+        document.getElementById('summary-headline').textContent = b.name + '每年多省 NT$ ' + diff.toLocaleString();
+      } else if (netA > netB) {
+        document.getElementById('summary-headline').textContent = a.name + '每年多省 NT$ ' + diff.toLocaleString();
+      } else {
+        document.getElementById('summary-headline').textContent = '兩縣市首年綜合支出相當';
+      }
+    }
+
+    function swapCities() {
+      const selA = document.getElementById('city-a-select');
+      const selB = document.getElementById('city-b-select');
+      const tmp = selA.value;
+      selA.value = selB.value;
+      selB.value = tmp;
+      updateComparison();
+    }
+  </script>
+
+
+</body></html>

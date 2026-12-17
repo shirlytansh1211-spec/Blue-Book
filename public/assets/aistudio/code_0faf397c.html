@@ -1,0 +1,232 @@
+<!DOCTYPE html><html lang="zh-Hant"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>藍圖賬 — LINE 帳號快速登入</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'mondrian-blue': '#0B4F9C',
+        'on-mondrian-blue': '#FFFFFF',
+        'mondrian-blue-tint': '#ECF0FF',
+        'on-mondrian-blue-tint': '#001B3E',
+        'mondrian-red': '#C81E1E',
+        'on-mondrian-red': '#FFFFFF',
+        'mondrian-red-tint': '#FFEDEA',
+        'on-mondrian-red-tint': '#410002',
+        'mondrian-yellow': '#F2B705',
+        'on-mondrian-yellow': '#181C22',
+        'mondrian-yellow-tint': '#FFEFD4',
+        'on-mondrian-yellow-tint': '#251A00',
+        'ink-border': '#181C22',
+        'success': '#146C2E',
+        'on-success': '#FFFFFF',
+        'success-tint': '#E6F4EA',
+        'on-success-tint': '#0D3B18',
+        'light-primary': '#003875',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0B4F9C',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#B90E15',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFEDEA',
+        'light-on-secondary-container': '#410002',
+        'light-tertiary': '#4B3600',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDF9D',
+        'light-on-tertiary-container': '#251A00',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F9F9FF',
+        'light-on-background': '#181C22',
+        'light-surface': '#F9F9FF',
+        'light-surface-dim': '#D8DAE2',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F3FC',
+        'light-surface-container': '#ECEDF6',
+        'light-surface-container-high': '#E6E8F0',
+        'light-surface-container-highest': '#E0E2EA',
+        'light-on-surface': '#181C22',
+        'light-surface-variant': '#DFE2EF',
+        'light-on-surface-variant': '#424751',
+        'light-outline': '#737782',
+        'light-outline-variant': '#C2C6D3',
+        'light-inverse-surface': '#2D3037',
+        'light-inverse-on-surface': '#EFF0F9',
+        'light-inverse-primary': '#AAC7FF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&amp;family=Noto+Sans+TC:wght@400;500;700&amp;family=Red+Hat+Text:wght@600;700&amp;family=Source+Code+Pro:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    body { font-family: 'Instrument Sans', 'Noto Sans TC', sans-serif; }
+    .mondrian-shadow { box-shadow: 2px 2px 0px #181C22; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background">
+  <div class="min-h-[884px] max-w-md mx-auto bg-light-surface flex flex-col justify-between border-x border-light-outline-variant px-page-margin py-gutter-xl" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Back Navigation & Brand Connection Header -->
+    <header class="flex flex-col gap-gutter-lg pt-1">
+      <div class="flex items-center justify-between">
+        <a href="../auth-login/AuthLogin.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="返回登入頁面" class="inline-flex items-center justify-center w-10 h-10 rounded bg-light-surface-container-lowest text-light-on-surface border-2 border-ink-border hover:bg-mondrian-yellow-tint transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+        </a>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm px-2.5 py-1 rounded-sm bg-mondrian-yellow text-on-mondrian-yellow border border-ink-border">LINE 官方帳號連動</span>
+      </div>
+
+      <div class="flex flex-col items-center text-center gap-2.5">
+        <div class="flex items-center gap-3">
+          <div class="w-12 h-12 rounded-md border-2 border-ink-border bg-mondrian-yellow text-on-mondrian-yellow mondrian-shadow flex items-center justify-center" aria-hidden="true">
+            <span class="material-symbols-outlined text-[24px]">chat_bubble</span>
+          </div>
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">sync_alt</span>
+          <div class="w-12 h-12 rounded-md border-2 border-ink-border bg-mondrian-blue mondrian-shadow flex items-center justify-center overflow-hidden" aria-hidden="true">
+            <svg viewBox="0 0 24 24" class="w-8 h-8" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="3" y="13" width="4" height="7" fill="#FFFFFF" stroke="#181C22" stroke-width="1.2"></rect>
+              <rect x="10" y="9" width="4" height="11" fill="#F2B705" stroke="#181C22" stroke-width="1.2"></rect>
+              <rect x="17" y="4" width="4" height="16" fill="#C81E1E" stroke="#181C22" stroke-width="1.2"></rect>
+              <path d="M3 9L10 5.5L17 2.5" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </div>
+        </div>
+        <div class="flex flex-col gap-1">
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">使用 LINE 帳號授權登入</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">快速登入藍圖賬，並於 LINE 接收補助到期與補件提醒</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Authorization Card -->
+    <main class="my-auto py-gutter-lg flex flex-col gap-gutter-md">
+      <section aria-label="LINE 授權帳號資訊" class="bg-light-surface-container-lowest rounded-md border-2 border-ink-border mondrian-shadow p-4 flex flex-col gap-4">
+
+        <!-- LINE Profile Block -->
+        <div class="p-3 rounded-sm bg-light-surface-container-low border-2 border-ink-border flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-11 h-11 rounded-sm bg-mondrian-blue text-on-mondrian-blue border-2 border-ink-border flex items-center justify-center shrink-0">
+              <span data-design-text-token="title-md" class="font-title text-title-md">陳</span>
+            </div>
+            <div class="flex flex-col min-w-0">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">陳先生</span>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">LINE ID: chen_bp2026</span>
+            </div>
+          </div>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm px-2 py-0.5 rounded-sm bg-success-tint text-on-success-tint border border-success shrink-0">已驗證</span>
+        </div>
+
+        <!-- Permissions List -->
+        <div class="flex flex-col gap-2.5">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">藍圖賬將取得以下授權項目：</span>
+
+          <div class="flex items-start gap-2.5 p-2.5 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant">
+            <span class="material-symbols-outlined text-[18px] text-mondrian-blue shrink-0 mt-0.5" aria-hidden="true">check_circle</span>
+            <div class="flex flex-col gap-0.5">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">基本個人資料與顯示名稱</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">用於建立個人或伴侶共同賬本檔案</span>
+            </div>
+          </div>
+
+          <label class="flex items-start gap-2.5 p-2.5 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant cursor-pointer">
+            <input type="checkbox" checked class="mt-0.5 w-4 h-4 rounded-sm border-2 border-ink-border text-mondrian-blue focus:ring-mondrian-blue shrink-0">
+            <div class="flex flex-col gap-0.5">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">開啟 LINE 補助截止提醒推播</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">於補助截止前 14 天自動發送通知（可隨時關閉）</span>
+            </div>
+          </label>
+        </div>
+
+        <!-- Primary Authorize CTA -->
+        <a href="../home-overview/HomeOverview.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full py-3 px-4 rounded bg-mondrian-blue text-on-mondrian-blue border-2 border-ink-border mondrian-shadow flex items-center justify-center gap-2 hover:bg-light-primary transition-colors duration-state-change">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">同意授權並登入藍圖賬</span>
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+        </a>
+
+        <!-- Secondary Back CTA -->
+        <a href="../auth-login/AuthLogin.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full py-2.5 px-4 rounded bg-light-surface-container-lowest text-light-on-surface border-2 border-ink-border flex items-center justify-center gap-2 hover:bg-light-surface-container-low transition-colors duration-state-change">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">改用其他帳號登入</span>
+        </a>
+
+      </section>
+    </main>
+
+    <!-- Legal Footer -->
+    <footer class="text-center pb-2">
+      <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">
+        授權登入即代表同意
+        <a href="../auth-privacy-policy/AuthPrivacyPolicy.html" class="text-mondrian-blue underline">隱私權政策與服務條款</a>
+      </p>
+    </footer>
+
+  </div>
+
+
+</body></html>

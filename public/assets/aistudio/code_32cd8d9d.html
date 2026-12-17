@@ -1,0 +1,268 @@
+<!DOCTYPE html><html lang="zh-Hant"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>藍圖賬 — 解除伴侶共享綁定</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'mondrian-blue': '#0B4F9C',
+        'on-mondrian-blue': '#FFFFFF',
+        'mondrian-blue-tint': '#ECF0FF',
+        'on-mondrian-blue-tint': '#001B3E',
+        'mondrian-red': '#C81E1E',
+        'on-mondrian-red': '#FFFFFF',
+        'mondrian-red-tint': '#FFEDEA',
+        'on-mondrian-red-tint': '#410002',
+        'mondrian-yellow': '#F2B705',
+        'on-mondrian-yellow': '#181C22',
+        'mondrian-yellow-tint': '#FFEFD4',
+        'on-mondrian-yellow-tint': '#251A00',
+        'ink-border': '#181C22',
+        'success': '#146C2E',
+        'on-success': '#FFFFFF',
+        'success-tint': '#E6F4EA',
+        'on-success-tint': '#0D3B18',
+        'light-primary': '#003875',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0B4F9C',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#B90E15',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFEDEA',
+        'light-on-secondary-container': '#410002',
+        'light-tertiary': '#4B3600',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDF9D',
+        'light-on-tertiary-container': '#251A00',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F9F9FF',
+        'light-on-background': '#181C22',
+        'light-surface': '#F9F9FF',
+        'light-surface-dim': '#D8DAE2',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F3FC',
+        'light-surface-container': '#ECEDF6',
+        'light-surface-container-high': '#E6E8F0',
+        'light-surface-container-highest': '#E0E2EA',
+        'light-on-surface': '#181C22',
+        'light-surface-variant': '#DFE2EF',
+        'light-on-surface-variant': '#424751',
+        'light-outline': '#737782',
+        'light-outline-variant': '#C2C6D3',
+        'light-inverse-surface': '#2D3037',
+        'light-inverse-on-surface': '#EFF0F9',
+        'light-inverse-primary': '#AAC7FF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&amp;family=Noto+Sans+TC:wght@400;500;700&amp;family=Red+Hat+Text:wght@600;700&amp;family=Source+Code+Pro:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    body { font-family: 'Instrument Sans', 'Noto Sans TC', sans-serif; }
+    .mondrian-shadow { box-shadow: 2px 2px 0px #181C22; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background">
+  <div class="min-h-[884px] max-w-md mx-auto bg-light-surface flex flex-col border-x border-light-outline-variant" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Contextual Header -->
+    <header class="sticky top-0 z-20 bg-light-surface-container-lowest border-b-2 border-ink-border px-page-margin py-3 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <a href="../my-profile/MyProfile.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="返回我" class="inline-flex items-center justify-center w-9 h-9 rounded bg-light-surface-container-lowest text-light-on-surface border-2 border-ink-border hover:bg-mondrian-yellow-tint transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[18px]">arrow_back</span>
+        </a>
+        <div class="flex flex-col">
+          <h1 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface leading-none">解除伴侶共享綁定</h1>
+          <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant mt-0.5">目前綁定：陳先生 &amp; 林小姐</p>
+        </div>
+      </div>
+
+      <span data-design-text-token="label-sm" class="font-label text-label-sm bg-mondrian-red-tint text-on-mondrian-red-tint px-2 py-0.5 rounded-sm border border-mondrian-red shrink-0">權限變更</span>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin pt-gutter-lg pb-24 flex flex-col gap-gutter-lg">
+
+      <!-- Inline Unbind Confirmation Toast -->
+      <div id="unbind-toast" hidden role="status" class="bg-mondrian-yellow-tint text-on-mondrian-yellow-tint rounded-md border-2 border-ink-border px-3.5 py-2.5 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">info</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">已解除伴侶共享同步，個人資料已完整保留</span>
+        </div>
+        <a href="../my-profile/MyProfile.html" data-design-text-token="label-sm" class="font-label text-label-sm underline shrink-0">返回</a>
+      </div>
+
+      <!-- Warning Hero Banner -->
+      <article data-component-id="card-elevated-red" data-component-type="card" data-component-variant="elevated" class="bg-mondrian-red text-on-mondrian-red rounded-md border-2 border-ink-border mondrian-shadow p-4 flex flex-col gap-2">
+        <div class="flex items-center justify-between gap-2">
+          <span data-design-text-token="label-md" class="font-label text-label-md opacity-90">伴侶共享狀態變更</span>
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">link_off</span>
+        </div>
+        <p data-design-text-token="headline-md" class="font-headline text-headline-md">確認解除伴侶帳號同步？</p>
+        <p data-design-text-token="body-md" class="font-body text-body-md opacity-90">解除後雙方將停止同步共同賬本與申請進度，個人證件與試算條件仍會完整保留。</p>
+      </article>
+
+      <!-- Impact Breakdown -->
+      <section aria-label="解除綁定影響說明" class="bg-light-surface-container-lowest rounded-md border-2 border-ink-border p-4 flex flex-col gap-3">
+        <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">解除後的資料處理</h2>
+
+        <div class="flex flex-col divide-y divide-light-outline-variant">
+          <div class="py-2.5 flex items-start justify-between gap-3">
+            <div class="flex flex-col">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">共同賬本與申請進度</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">雙方將不再即時同步收支與補助打卡</span>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm bg-mondrian-red-tint text-on-mondrian-red-tint px-2 py-0.5 rounded-sm border border-mondrian-red shrink-0">停止同步</span>
+          </div>
+
+          <div class="py-2.5 flex items-start justify-between gap-3">
+            <div class="flex flex-col">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">常用證件與文件匣</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">已上傳的掃描檔案保留於各自帳號</span>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm bg-success-tint text-on-success-tint px-2 py-0.5 rounded-sm shrink-0">完整保留</span>
+          </div>
+
+          <div class="pt-2.5 flex items-start justify-between gap-3">
+            <div class="flex flex-col">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">重新綁定權限</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">日後可透過新的邀請碼再次建立共享</span>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm bg-mondrian-blue-tint text-on-mondrian-blue-tint px-2 py-0.5 rounded-sm border border-ink-border shrink-0">隨時恢復</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Reason & Confirmation -->
+      <section aria-label="解除原因與確認" class="bg-light-surface-container-lowest rounded-md border-2 border-ink-border p-4 flex flex-col gap-3">
+        <div class="flex flex-col gap-1.5">
+          <label for="unbind-reason" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">解除原因（選填）</label>
+          <select id="unbind-reason" class="w-full rounded-sm border-2 border-ink-border bg-light-surface-container-low font-body text-body-md text-light-on-surface px-3 py-2 focus:ring-mondrian-blue focus:border-mondrian-blue">
+            <option selected>暫時改為個人試算與記賬</option>
+            <option>伴侶更換註冊帳號</option>
+            <option>其他原因</option>
+          </select>
+        </div>
+
+        <label class="flex items-start gap-2.5 pt-1 cursor-pointer">
+          <input id="confirm-check" type="checkbox" class="mt-0.5 w-4 h-4 rounded-sm border-2 border-ink-border text-mondrian-red focus:ring-mondrian-red">
+          <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">我已了解解除綁定後，伴侶共同賬本將停止即時同步</span>
+        </label>
+      </section>
+
+      <!-- Action Buttons -->
+      <section aria-label="確認或取消解除" class="flex flex-col gap-gutter-sm">
+        <a href="../partner-unbind-complete/PartnerUnbindComplete.html" class="w-full py-3 px-4 rounded bg-mondrian-red text-on-mondrian-red border-2 border-ink-border mondrian-shadow flex items-center justify-center gap-2">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">link_off</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">確認解除伴侶共享綁定</span>
+        </a>
+
+        <a href="../my-profile/MyProfile.html" class="w-full py-2.5 px-4 rounded bg-light-surface-container-lowest text-light-on-surface border-2 border-ink-border text-center hover:bg-light-surface-container-low transition-colors duration-state-change">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">保留綁定並返回</span>
+        </a>
+      </section>
+
+    </main>
+
+    <!-- Shared Bottom Navigation -->
+    <nav aria-label="主要導覽" class="fixed bottom-0 left-0 right-0 max-w-md mx-auto z-30 bg-light-surface-container-lowest border-t-2 border-ink-border grid grid-cols-4">
+      <a href="../home-overview/HomeOverview.html" class="py-2.5 px-1 flex flex-col items-center justify-center gap-0.5 text-light-on-surface border-r border-light-outline-variant hover:bg-light-surface-container-low">
+        <span class="material-symbols-outlined text-[20px]">home</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">首頁</span>
+      </a>
+      <a href="../blueprint-ledger/BlueprintLedger.html" class="py-2.5 px-1 flex flex-col items-center justify-center gap-0.5 text-light-on-surface border-r border-light-outline-variant hover:bg-light-surface-container-low">
+        <span class="material-symbols-outlined text-[20px]">account_balance_wallet</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">藍圖賬本</span>
+      </a>
+      <a href="../subsidy-tracker/SubsidyTracker.html" class="py-2.5 px-1 flex flex-col items-center justify-center gap-0.5 text-light-on-surface border-r border-light-outline-variant hover:bg-light-surface-container-low">
+        <span class="material-symbols-outlined text-[20px]">checklist</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">補助清單</span>
+      </a>
+      <a href="../my-profile/MyProfile.html" aria-current="page" class="py-2.5 px-1 flex flex-col items-center justify-center gap-0.5 bg-mondrian-blue text-on-mondrian-blue">
+        <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;">person</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">我</span>
+      </a>
+    </nav>
+
+  </div>
+
+  <script>
+    function confirmUnbind() {
+      var toast = document.getElementById('unbind-toast');
+      if (toast) {
+        toast.hidden = false;
+      }
+    }
+  </script>
+
+
+</body></html>

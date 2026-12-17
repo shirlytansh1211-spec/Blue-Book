@@ -1,0 +1,293 @@
+<!DOCTYPE html><html lang="zh-Hant"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>藍圖賬 — 登入與伴侶帳號</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="29c26e0433460390===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'mondrian-blue': '#0B4F9C',
+        'on-mondrian-blue': '#FFFFFF',
+        'mondrian-blue-tint': '#ECF0FF',
+        'on-mondrian-blue-tint': '#001B3E',
+        'mondrian-red': '#C81E1E',
+        'on-mondrian-red': '#FFFFFF',
+        'mondrian-red-tint': '#FFEDEA',
+        'on-mondrian-red-tint': '#410002',
+        'mondrian-yellow': '#F2B705',
+        'on-mondrian-yellow': '#181C22',
+        'mondrian-yellow-tint': '#FFEFD4',
+        'on-mondrian-yellow-tint': '#251A00',
+        'ink-border': '#181C22',
+        'success': '#146C2E',
+        'on-success': '#FFFFFF',
+        'success-tint': '#E6F4EA',
+        'on-success-tint': '#0D3B18',
+        'light-primary': '#003875',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0B4F9C',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#B90E15',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFEDEA',
+        'light-on-secondary-container': '#410002',
+        'light-tertiary': '#4B3600',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDF9D',
+        'light-on-tertiary-container': '#251A00',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F9F9FF',
+        'light-on-background': '#181C22',
+        'light-surface': '#F9F9FF',
+        'light-surface-dim': '#D8DAE2',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F3FC',
+        'light-surface-container': '#ECEDF6',
+        'light-surface-container-high': '#E6E8F0',
+        'light-surface-container-highest': '#E0E2EA',
+        'light-on-surface': '#181C22',
+        'light-surface-variant': '#DFE2EF',
+        'light-on-surface-variant': '#424751',
+        'light-outline': '#737782',
+        'light-outline-variant': '#C2C6D3',
+        'light-inverse-surface': '#2D3037',
+        'light-inverse-on-surface': '#EFF0F9',
+        'light-inverse-primary': '#AAC7FF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&amp;family=Noto+Sans+TC:wght@400;500;700&amp;family=Red+Hat+Text:wght@600;700&amp;family=Source+Code+Pro:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    body { font-family: 'Instrument Sans', 'Noto Sans TC', sans-serif; }
+    .mondrian-shadow { box-shadow: 2px 2px 0px #181C22; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background">
+  <div class="min-h-screen max-w-md mx-auto bg-light-surface flex flex-col justify-between border-x border-light-outline-variant px-page-margin py-gutter-xl">
+
+    <!-- Brand Identity Top -->
+    <header class="flex flex-col items-center text-center gap-3 pt-4">
+      <div class="w-14 h-14 rounded-md border-2 border-ink-border bg-mondrian-blue mondrian-shadow flex items-center justify-center overflow-hidden" aria-hidden="true">
+        <svg viewBox="0 0 24 24" class="w-10 h-10" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="3" y="13" width="4" height="7" fill="#FFFFFF" stroke="#181C22" stroke-width="1.2"></rect>
+          <rect x="10" y="9" width="4" height="11" fill="#F2B705" stroke="#181C22" stroke-width="1.2"></rect>
+          <rect x="17" y="4" width="4" height="16" fill="#C81E1E" stroke="#181C22" stroke-width="1.2"></rect>
+          <path d="M3 9L10 5.5L17 2.5" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+      </div>
+      <div class="flex flex-col gap-1">
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">藍圖賬</h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">青年婚育補助試算與伴侶共同賬本</p>
+      </div>
+    </header>
+
+    <!-- Centered Auth Card -->
+    <main class="my-auto py-gutter-lg flex flex-col gap-gutter-md">
+
+      <!-- Forgot Password Inline Notice -->
+      <div id="reset-toast" hidden role="status" class="bg-mondrian-yellow-tint text-on-mondrian-yellow-tint rounded-md border-2 border-ink-border px-3.5 py-2.5 flex items-center gap-2">
+        <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">mark_email_read</span>
+        <span data-design-text-token="label-md" class="font-label text-label-md">已寄送重設密碼連結至您的信箱</span>
+      </div>
+
+      <section aria-label="帳號登入表單" class="bg-light-surface-container-lowest rounded-md border-2 border-ink-border mondrian-shadow p-4 flex flex-col gap-4">
+
+        <!-- Auth Mode Switcher -->
+        <div class="grid grid-cols-2 border-2 border-ink-border rounded-sm overflow-hidden">
+          <button id="tab-login" type="button" onclick="switchAuthMode(&#39;login&#39;)" aria-pressed="true" class="py-2 px-3 bg-mondrian-blue text-on-mondrian-blue border-r-2 border-ink-border text-center transition-colors duration-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">登入帳號</span>
+          </button>
+          <a id="tab-register" href="../auth-signup/AuthSignup.html" class="py-2 px-3 bg-light-surface-container-lowest text-light-on-surface text-center hover:bg-light-surface-container-low transition-colors duration-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">註冊新帳號</span>
+          </a>
+        </div>
+
+        <!-- Email Input -->
+        <div class="flex flex-col gap-1.5">
+          <label for="auth-email" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">電子郵件或手機號碼</label>
+          <input id="auth-email" type="email" value="couple@blueprint.tw" placeholder="couple@blueprint.tw" class="w-full rounded-sm border-2 border-ink-border bg-light-surface-container-low font-body text-body-md text-light-on-surface px-3 py-2 focus:ring-mondrian-blue focus:border-mondrian-blue">
+        </div>
+
+        <!-- Password Input with Reveal -->
+        <div class="flex flex-col gap-1.5">
+          <label for="auth-password" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">密碼</label>
+          <div class="relative flex items-center">
+            <input id="auth-password" type="password" value="••••••••••" placeholder="請輸入 8 位以上密碼" class="w-full rounded-sm border-2 border-ink-border bg-light-surface-container-low font-body text-body-md text-light-on-surface pl-3 pr-10 py-2 focus:ring-mondrian-blue focus:border-mondrian-blue">
+            <button type="button" onclick="togglePassword()" aria-label="顯示或隱藏密碼" class="absolute right-2.5 inline-flex items-center justify-center text-light-on-surface-variant hover:text-light-on-surface">
+              <span id="pw-icon" class="material-symbols-outlined text-[18px]">visibility</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Optional Partner Invite Code (shown in Register mode) -->
+        <div id="partner-code-group" hidden class="flex flex-col gap-1.5">
+          <label for="partner-code" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">伴侶綁定邀請碼（選填）</label>
+          <input id="partner-code" type="text" placeholder="例如：BP-2026-TW" class="w-full rounded-sm border-2 border-ink-border bg-light-surface-container-low font-mono text-mono-md text-light-on-surface px-3 py-2 focus:ring-mondrian-blue focus:border-mondrian-blue">
+        </div>
+
+        <!-- Remember Me & Forgot Password -->
+        <div class="flex items-center justify-between gap-2">
+          <label class="inline-flex items-center gap-2 cursor-pointer">
+            <input type="checkbox" checked class="w-4 h-4 rounded-sm border-2 border-ink-border text-mondrian-blue focus:ring-mondrian-blue">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">記住登入狀態</span>
+          </label>
+          <a href="../auth-forgot-password/AuthForgotPassword.html" data-design-text-token="label-sm" class="font-label text-label-sm text-mondrian-blue hover:underline">忘記密碼？</a>
+        </div>
+
+        <!-- Primary Sign-In CTA -->
+        <a id="auth-submit-btn" href="../home-overview/HomeOverview.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full py-3 px-4 rounded bg-mondrian-blue text-on-mondrian-blue border-2 border-ink-border mondrian-shadow flex items-center justify-center gap-2 hover:bg-light-primary transition-colors duration-state-change">
+          <span id="auth-submit-label" data-design-text-token="label-lg" class="font-label text-label-lg">登入藍圖賬</span>
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+        </a>
+
+        <!-- Divider -->
+        <div class="flex items-center gap-3">
+          <div class="flex-1 h-px bg-light-outline-variant"></div>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">或使用快速登入</span>
+          <div class="flex-1 h-px bg-light-outline-variant"></div>
+        </div>
+
+        <!-- Social / Quick Sign-In -->
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <a href="../auth-line-login/AuthLineLogin.html" class="py-2 px-3 rounded-sm bg-mondrian-yellow text-on-mondrian-yellow border-2 border-ink-border flex items-center justify-center gap-1.5">
+            <span class="material-symbols-outlined text-[17px]" aria-hidden="true">chat_bubble</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">LINE 登入</span>
+          </a>
+          <a href="../auth-apple-login/AuthAppleLogin.html" class="py-2 px-3 rounded-sm bg-light-surface-container-lowest text-light-on-surface border-2 border-ink-border flex items-center justify-center gap-1.5 hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-[17px]" aria-hidden="true">passkey</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Apple 登入</span>
+          </a>
+        </div>
+
+      </section>
+    </main>
+
+    <!-- Legal Footer -->
+    <footer class="text-center pb-2">
+      <a href="../auth-privacy-policy/AuthPrivacyPolicy.html" data-design-text-token="label-sm" class="inline-block font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">
+        繼續即代表同意
+        <span class="text-mondrian-blue underline">隱私權政策與服務條款</span>
+      </a>
+    </footer>
+
+  </div>
+
+  <script>
+    function switchAuthMode(mode) {
+      var tabLogin = document.getElementById('tab-login');
+      var tabRegister = document.getElementById('tab-register');
+      var partnerGroup = document.getElementById('partner-code-group');
+      var submitLabel = document.getElementById('auth-submit-label');
+
+      if (mode === 'register') {
+        tabRegister.setAttribute('aria-pressed', 'true');
+        tabRegister.classList.remove('bg-light-surface-container-lowest', 'text-light-on-surface');
+        tabRegister.classList.add('bg-mondrian-blue', 'text-on-mondrian-blue');
+        tabLogin.setAttribute('aria-pressed', 'false');
+        tabLogin.classList.remove('bg-mondrian-blue', 'text-on-mondrian-blue');
+        tabLogin.classList.add('bg-light-surface-container-lowest', 'text-light-on-surface');
+        partnerGroup.hidden = false;
+        submitLabel.textContent = '建立伴侶帳號';
+      } else {
+        tabLogin.setAttribute('aria-pressed', 'true');
+        tabLogin.classList.remove('bg-light-surface-container-lowest', 'text-light-on-surface');
+        tabLogin.classList.add('bg-mondrian-blue', 'text-on-mondrian-blue');
+        tabRegister.setAttribute('aria-pressed', 'false');
+        tabRegister.classList.remove('bg-mondrian-blue', 'text-on-mondrian-blue');
+        tabRegister.classList.add('bg-light-surface-container-lowest', 'text-light-on-surface');
+        partnerGroup.hidden = true;
+        submitLabel.textContent = '登入藍圖賬';
+      }
+    }
+
+    function togglePassword() {
+      var input = document.getElementById('auth-password');
+      var icon = document.getElementById('pw-icon');
+      if (input.type === 'password') {
+        input.type = 'text';
+        icon.textContent = 'visibility_off';
+      } else {
+        input.type = 'password';
+        icon.textContent = 'visibility';
+      }
+    }
+
+    function showResetToast() {
+      var toast = document.getElementById('reset-toast');
+      if (toast) {
+        toast.hidden = false;
+      }
+    }
+  </script>
+
+
+</body></html>

@@ -1,0 +1,295 @@
+<!DOCTYPE html><html lang="zh-Hant"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>藍圖賬 — 線上客服與補助諮詢</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'mondrian-blue': '#0B4F9C',
+        'on-mondrian-blue': '#FFFFFF',
+        'mondrian-blue-tint': '#ECF0FF',
+        'on-mondrian-blue-tint': '#001B3E',
+        'mondrian-red': '#C81E1E',
+        'on-mondrian-red': '#FFFFFF',
+        'mondrian-red-tint': '#FFEDEA',
+        'on-mondrian-red-tint': '#410002',
+        'mondrian-yellow': '#F2B705',
+        'on-mondrian-yellow': '#181C22',
+        'mondrian-yellow-tint': '#FFEFD4',
+        'on-mondrian-yellow-tint': '#251A00',
+        'ink-border': '#181C22',
+        'success': '#146C2E',
+        'on-success': '#FFFFFF',
+        'success-tint': '#E6F4EA',
+        'on-success-tint': '#0D3B18',
+        'light-primary': '#003875',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0B4F9C',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#B90E15',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFEDEA',
+        'light-on-secondary-container': '#410002',
+        'light-tertiary': '#4B3600',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDF9D',
+        'light-on-tertiary-container': '#251A00',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F9F9FF',
+        'light-on-background': '#181C22',
+        'light-surface': '#F9F9FF',
+        'light-surface-dim': '#D8DAE2',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F3FC',
+        'light-surface-container': '#ECEDF6',
+        'light-surface-container-high': '#E6E8F0',
+        'light-surface-container-highest': '#E0E2EA',
+        'light-on-surface': '#181C22',
+        'light-surface-variant': '#DFE2EF',
+        'light-on-surface-variant': '#424751',
+        'light-outline': '#737782',
+        'light-outline-variant': '#C2C6D3',
+        'light-inverse-surface': '#2D3037',
+        'light-inverse-on-surface': '#EFF0F9',
+        'light-inverse-primary': '#AAC7FF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&amp;family=Noto+Sans+TC:wght@400;500;700&amp;family=Red+Hat+Text:wght@600;700&amp;family=Source+Code+Pro:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    body { font-family: 'Instrument Sans', 'Noto Sans TC', sans-serif; }
+    .mondrian-shadow { box-shadow: 2px 2px 0px #181C22; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background">
+  <div class="min-h-[884px] max-w-md mx-auto bg-light-surface flex flex-col border-x border-light-outline-variant" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Contextual Header -->
+    <header class="sticky top-0 z-20 bg-light-surface-container-lowest border-b-2 border-ink-border px-page-margin py-3 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <a href="../my-profile/MyProfile.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="返回我的頁面" class="inline-flex items-center justify-center w-9 h-9 rounded bg-light-surface-container-lowest text-light-on-surface border-2 border-ink-border hover:bg-mondrian-blue-tint transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[18px]">arrow_back</span>
+        </a>
+        <div class="flex flex-col">
+          <h1 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface leading-none">線上客服與補助諮詢</h1>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant mt-0.5">藍圖賬專員 · 平均 3 分鐘回覆</span>
+        </div>
+      </div>
+
+      <span data-design-text-token="label-sm" class="font-label text-label-sm bg-success-tint text-on-success-tint px-2 py-0.5 rounded-sm border border-ink-border">服務中</span>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin pt-gutter-lg pb-24 flex flex-col gap-gutter-lg">
+
+      <!-- Quick FAQ Chips -->
+      <section aria-label="常見補助問題快選" class="flex flex-col gap-2">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">常見問題快選</span>
+        <div class="flex items-center gap-2 overflow-x-auto pb-1">
+          <button type="button" onclick="sendQuickQuestion(&#39;租屋補貼沒有房東同意書也能申請嗎？&#39;)" class="shrink-0 px-3 py-1.5 rounded-sm bg-light-surface-container-lowest text-light-on-surface border border-ink-border hover:bg-mondrian-yellow-tint">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">無房東同意書可申請租補？</span>
+          </button>
+          <button type="button" onclick="sendQuickQuestion(&#39;勞保生育給付跟地方生育獎勵金可以同時領嗎？&#39;)" class="shrink-0 px-3 py-1.5 rounded-sm bg-light-surface-container-lowest text-light-on-surface border border-ink-border hover:bg-mondrian-yellow-tint">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">生育給付與獎勵金可併領？</span>
+          </button>
+          <button type="button" onclick="sendQuickQuestion(&#39;遷戶籍後多久會影響托育補助？&#39;)" class="shrink-0 px-3 py-1.5 rounded-sm bg-light-surface-container-lowest text-light-on-surface border border-ink-border hover:bg-mondrian-yellow-tint">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">遷戶籍與托育補助</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Chat Thread -->
+      <section id="chat-thread" aria-label="客服對話紀錄" class="flex flex-col gap-gutter-md flex-1">
+
+        <!-- Support Agent Message 1 -->
+        <div class="flex items-start gap-2.5 max-w-[90%]">
+          <div class="w-8 h-8 rounded-sm bg-mondrian-yellow text-on-mondrian-yellow border-2 border-ink-border flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">support_agent</span>
+          </div>
+          <div class="bg-light-surface-container-lowest rounded-md border-2 border-ink-border p-3 flex flex-col gap-1">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-mondrian-blue">藍圖賬補助專員</span>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">您好，陳先生 &amp; 林小姐！請問今天想了解哪一項婚育補助資格、文件補件，或跨縣市搬遷條件呢？</p>
+          </div>
+        </div>
+
+        <!-- User Message 1 -->
+        <div class="flex justify-end">
+          <div class="max-w-[85%] bg-mondrian-blue text-on-mondrian-blue rounded-md border-2 border-ink-border mondrian-shadow p-3">
+            <p data-design-text-token="body-md" class="font-body text-body-md">我們目前設籍台北市滿 10 個月，如果搬到桃園市，生育獎勵金要重新算設籍嗎？</p>
+          </div>
+        </div>
+
+        <!-- Support Agent Message 2 -->
+        <div class="flex items-start gap-2.5 max-w-[92%]">
+          <div class="w-8 h-8 rounded-sm bg-mondrian-yellow text-on-mondrian-yellow border-2 border-ink-border flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">support_agent</span>
+          </div>
+          <div class="bg-light-surface-container-lowest rounded-md border-2 border-ink-border p-3 flex flex-col gap-2">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-mondrian-blue">藍圖賬補助專員</span>
+            <ul data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface list-disc pl-4 space-y-1">
+              <li>桃園市規定需設籍桃園市滿 6 個月，北北基桃合併年資僅適用於台北市與新北市互轉。</li>
+              <li>建議搭配兩房租金差額一起試算，桃園市首年仍有機會多省約 $17.2 萬。</li>
+            </ul>
+            <a href="../relocation-calc/RelocationCalc.html" class="self-start inline-flex items-center gap-1 px-3 py-1.5 rounded-sm bg-mondrian-yellow text-on-mondrian-yellow border border-ink-border">
+              <span class="material-symbols-outlined text-[15px]" aria-hidden="true">calculate</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">前往搬遷條件試算</span>
+            </a>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- Message Composer -->
+      <section aria-label="發送諮詢訊息" class="bg-light-surface-container-lowest rounded-md border-2 border-ink-border p-2.5 flex items-center gap-2">
+        <input id="chat-input" type="text" placeholder="輸入您的補助或申請問題..." class="flex-1 border-0 bg-transparent font-body text-body-md text-light-on-surface focus:ring-0 p-1">
+        <button type="button" onclick="sendMessage()" aria-label="傳送訊息" class="inline-flex items-center justify-center w-9 h-9 rounded bg-mondrian-blue text-on-mondrian-blue border-2 border-ink-border hover:bg-light-primary transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px]">send</span>
+        </button>
+      </section>
+
+    </main>
+
+    <!-- Shared Bottom Navigation -->
+    <nav aria-label="主要導覽" class="fixed bottom-0 left-0 right-0 max-w-md mx-auto z-30 bg-light-surface-container-lowest border-t-2 border-ink-border grid grid-cols-4">
+      <a href="../home-overview/HomeOverview.html" class="py-2.5 px-1 flex flex-col items-center justify-center gap-0.5 text-light-on-surface border-r border-light-outline-variant hover:bg-light-surface-container-low">
+        <span class="material-symbols-outlined text-[20px]">home</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">首頁</span>
+      </a>
+      <a href="../blueprint-ledger/BlueprintLedger.html" class="py-2.5 px-1 flex flex-col items-center justify-center gap-0.5 text-light-on-surface border-r border-light-outline-variant hover:bg-light-surface-container-low">
+        <span class="material-symbols-outlined text-[20px]">account_balance_wallet</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">藍圖賬本</span>
+      </a>
+      <a href="../subsidy-tracker/SubsidyTracker.html" class="py-2.5 px-1 flex flex-col items-center justify-center gap-0.5 text-light-on-surface border-r border-light-outline-variant hover:bg-light-surface-container-low">
+        <span class="material-symbols-outlined text-[20px]">checklist</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">補助清單</span>
+      </a>
+      <a href="../my-profile/MyProfile.html" aria-current="page" class="py-2.5 px-1 flex flex-col items-center justify-center gap-0.5 bg-mondrian-blue text-on-mondrian-blue">
+        <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;">person</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">我</span>
+      </a>
+    </nav>
+
+  </div>
+
+  <script>
+    function appendMessage(text, isUser) {
+      const thread = document.getElementById('chat-thread');
+      const wrapper = document.createElement('div');
+      if (isUser) {
+        wrapper.className = 'flex justify-end';
+        wrapper.innerHTML = '<div class="max-w-[85%] bg-mondrian-blue text-on-mondrian-blue rounded-md border-2 border-ink-border mondrian-shadow p-3"><p class="font-body text-body-md"></p></div>';
+        wrapper.querySelector('p').textContent = text;
+      } else {
+        wrapper.className = 'flex items-start gap-2.5 max-w-[90%]';
+        wrapper.innerHTML = '<div class="w-8 h-8 rounded-sm bg-mondrian-yellow text-on-mondrian-yellow border-2 border-ink-border flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[18px]">support_agent</span></div><div class="bg-light-surface-container-lowest rounded-md border-2 border-ink-border p-3 flex flex-col gap-1"><span class="font-label text-label-sm text-mondrian-blue">藍圖賬補助專員</span><p class="font-body text-body-md text-light-on-surface"></p></div>';
+        wrapper.querySelector('p').textContent = text;
+      }
+      thread.appendChild(wrapper);
+    }
+
+    function sendMessage() {
+      const input = document.getElementById('chat-input');
+      const val = input.value.trim();
+      if (!val) return;
+      appendMessage(val, true);
+      input.value = '';
+      appendMessage('已收到您的問題！專員正在為您核對最新各縣市補助細則，稍候為您回覆。', false);
+    }
+
+    function sendQuickQuestion(q) {
+      appendMessage(q, true);
+      appendMessage('已為您調閱對應補助規定：多數中央給付（如勞保生育給付）與地方生育獎勵金可同時請領，無需擇一。', false);
+    }
+
+    (function () {
+      var isSolo = new URLSearchParams(window.location.search).get('mode') === 'solo' || /Solo\.html/i.test(document.referrer);
+      if (!isSolo) return;
+      var backLink = document.querySelector('header a[aria-label="返回我的頁面"]');
+      if (backLink) backLink.setAttribute('href', '../my-profile-solo/MyProfileSolo.html');
+      var calcLink = document.querySelector('a[href="../relocation-calc/RelocationCalc.html"]');
+      if (calcLink) calcLink.setAttribute('href', '../relocation-calc-solo/RelocationCalcSolo.html');
+      var navLinks = document.querySelectorAll('nav a');
+      var soloMap = {
+        '../home-overview/HomeOverview.html': '../home-solo/HomeSolo.html',
+        '../blueprint-ledger/BlueprintLedger.html': '../blueprint-ledger-solo/BlueprintLedgerSolo.html',
+        '../subsidy-tracker/SubsidyTracker.html': '../subsidy-tracker-solo/SubsidyTrackerSolo.html',
+        '../my-profile/MyProfile.html': '../my-profile-solo/MyProfileSolo.html'
+      };
+      navLinks.forEach(function (a) {
+        var href = a.getAttribute('href');
+        if (soloMap[href]) a.setAttribute('href', soloMap[href]);
+      });
+    })();
+  </script>
+
+
+</body></html>

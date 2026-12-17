@@ -1,0 +1,387 @@
+<!DOCTYPE html><html lang="zh-Hant"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>藍圖賬 — 我（伴侶條件與設定）</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'mondrian-blue': '#0B4F9C',
+        'on-mondrian-blue': '#FFFFFF',
+        'mondrian-blue-tint': '#ECF0FF',
+        'on-mondrian-blue-tint': '#001B3E',
+        'mondrian-red': '#C81E1E',
+        'on-mondrian-red': '#FFFFFF',
+        'mondrian-red-tint': '#FFEDEA',
+        'on-mondrian-red-tint': '#410002',
+        'mondrian-yellow': '#F2B705',
+        'on-mondrian-yellow': '#181C22',
+        'mondrian-yellow-tint': '#FFEFD4',
+        'on-mondrian-yellow-tint': '#251A00',
+        'ink-border': '#181C22',
+        'success': '#146C2E',
+        'on-success': '#FFFFFF',
+        'success-tint': '#E6F4EA',
+        'on-success-tint': '#0D3B18',
+        'light-primary': '#003875',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0B4F9C',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#B90E15',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFEDEA',
+        'light-on-secondary-container': '#410002',
+        'light-tertiary': '#4B3600',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDF9D',
+        'light-on-tertiary-container': '#251A00',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F9F9FF',
+        'light-on-background': '#181C22',
+        'light-surface': '#F9F9FF',
+        'light-surface-dim': '#D8DAE2',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F3FC',
+        'light-surface-container': '#ECEDF6',
+        'light-surface-container-high': '#E6E8F0',
+        'light-surface-container-highest': '#E0E2EA',
+        'light-on-surface': '#181C22',
+        'light-surface-variant': '#DFE2EF',
+        'light-on-surface-variant': '#424751',
+        'light-outline': '#737782',
+        'light-outline-variant': '#C2C6D3',
+        'light-inverse-surface': '#2D3037',
+        'light-inverse-on-surface': '#EFF0F9',
+        'light-inverse-primary': '#AAC7FF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&amp;family=Noto+Sans+TC:wght@400;500;700&amp;family=Red+Hat+Text:wght@600;700&amp;family=Source+Code+Pro:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    body { font-family: 'Instrument Sans', 'Noto Sans TC', sans-serif; }
+    .mondrian-shadow { box-shadow: 2px 2px 0px #181C22; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background">
+  <div class="min-h-[884px] max-w-md mx-auto bg-light-surface flex flex-col border-x border-light-outline-variant" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Shared App Header -->
+    <header class="sticky top-0 z-20 bg-light-surface-container-lowest border-b-2 border-ink-border px-page-margin py-3 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-sm border-2 border-ink-border bg-mondrian-blue flex items-center justify-center shrink-0 overflow-hidden" aria-hidden="true">
+          <svg viewBox="0 0 24 24" class="w-6 h-6" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="3" y="13" width="4" height="7" fill="#FFFFFF" stroke="#181C22" stroke-width="1.2"></rect>
+            <rect x="10" y="9" width="4" height="11" fill="#F2B705" stroke="#181C22" stroke-width="1.2"></rect>
+            <rect x="17" y="4" width="4" height="16" fill="#C81E1E" stroke="#181C22" stroke-width="1.2"></rect>
+            <path d="M3 9L10 5.5L17 2.5" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+        </div>
+        <div class="flex flex-col">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface leading-none">藍圖賬</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant mt-0.5">青年婚育補助指南</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <a href="../region-compare/RegionCompare.html" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-sm bg-mondrian-blue-tint text-on-mondrian-blue-tint border border-ink-border">
+          <span class="material-symbols-outlined text-[15px]" aria-hidden="true">location_on</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">台北市 · 新婚</span>
+        </a>
+        <a href="../notifications/Notifications.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="補助到期提醒" class="inline-flex items-center justify-center w-9 h-9 rounded bg-light-surface-container-lowest text-light-on-surface border-2 border-ink-border hover:bg-mondrian-yellow-tint transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[18px]">notifications</span>
+        </a>
+        <a href="../settings/Settings.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="系統設定" class="inline-flex items-center justify-center w-9 h-9 rounded bg-light-surface-container-lowest text-light-on-surface border-2 border-ink-border hover:bg-mondrian-yellow-tint transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[18px]">settings</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin pt-gutter-lg pb-24 flex flex-col gap-gutter-lg">
+
+      <!-- Couple Identity Hero -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-mondrian-blue text-on-mondrian-blue rounded-md border-2 border-ink-border mondrian-shadow p-4 flex flex-col gap-3">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <div class="flex items-center -space-x-2 shrink-0">
+              <div class="w-10 h-10 rounded-sm bg-mondrian-yellow text-on-mondrian-yellow border-2 border-ink-border flex items-center justify-center">
+                <span data-design-text-token="title-md" class="font-title text-title-md">陳</span>
+              </div>
+              <div class="w-10 h-10 rounded-sm bg-mondrian-red text-on-mondrian-red border-2 border-ink-border flex items-center justify-center">
+                <span data-design-text-token="title-md" class="font-title text-title-md">林</span>
+              </div>
+            </div>
+            <div>
+              <h1 data-design-text-token="title-lg" class="font-title text-title-lg">陳先生 &amp; 林小姐</h1>
+              <p data-design-text-token="label-sm" class="font-label text-label-sm opacity-90">新婚 · 設籍北市 18 個月</p>
+            </div>
+          </div>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm bg-mondrian-yellow text-on-mondrian-yellow px-2 py-0.5 rounded-sm border border-ink-border shrink-0">已同步</span>
+        </div>
+      </article>
+
+      <!-- Couple Eligibility Settings -->
+      <section aria-label="伴侶補助資格條件" class="bg-light-surface-container-lowest rounded-md border-2 border-ink-border p-4 flex flex-col gap-3">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">補助試算條件</h2>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-mondrian-blue">即時套用全站試算</span>
+        </div>
+
+        <div class="flex flex-col divide-y divide-light-outline-variant">
+          <div class="py-2.5 flex items-center justify-between gap-2">
+            <div>
+              <p data-design-text-token="label-lg" class="font-label text-label-lg">目前戶籍地</p>
+              <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">影響地方生育與托育加碼</p>
+            </div>
+            <select aria-label="目前戶籍地" class="rounded-sm border border-ink-border bg-light-surface-container-low font-body text-body-md py-1.5 px-2.5">
+              <option>基隆市</option>
+              <option selected>台北市</option>
+              <option>新北市</option>
+              <option>桃園市</option>
+              <option>新竹市</option>
+              <option>新竹縣</option>
+              <option>苗栗縣</option>
+              <option>台中市</option>
+              <option>彰化縣</option>
+              <option>南投縣</option>
+              <option>雲林縣</option>
+              <option>嘉義市</option>
+              <option>嘉義縣</option>
+              <option>台南市</option>
+              <option>高雄市</option>
+              <option>屏東縣</option>
+              <option>宜蘭縣</option>
+              <option>花蓮縣</option>
+              <option>台東縣</option>
+              <option>澎湖縣</option>
+              <option>金門縣</option>
+              <option>連江縣</option>
+            </select>
+          </div>
+
+          <div class="py-2.5 flex items-center justify-between gap-2">
+            <div>
+              <p data-design-text-token="label-lg" class="font-label text-label-lg">伴侶年收合計</p>
+              <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">用於判斷租金補貼與所得門檻</p>
+            </div>
+            <select aria-label="伴侶年收合計" class="rounded-sm border border-ink-border bg-light-surface-container-low font-body text-body-md py-1.5 px-2.5">
+              <option selected>120 萬以下</option>
+              <option>120 – 180 萬</option>
+              <option>180 萬以上</option>
+            </select>
+          </div>
+
+          <div class="py-2.5 flex items-center justify-between gap-2">
+            <div>
+              <p data-design-text-token="label-lg" class="font-label text-label-lg">居住與購屋狀態</p>
+              <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">切換租屋補貼或青安貸款試算</p>
+            </div>
+            <select aria-label="居住與購屋狀態" class="rounded-sm border border-ink-border bg-light-surface-container-low font-body text-body-md py-1.5 px-2.5">
+              <option selected>租屋中</option>
+              <option>準備首購</option>
+              <option>自有住宅</option>
+            </select>
+          </div>
+
+          <div class="pt-2.5 flex items-center justify-between gap-2">
+            <div>
+              <p data-design-text-token="label-lg" class="font-label text-label-lg">勞保投保年資</p>
+              <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">滿 280 日可領 2 個月生育給付</p>
+            </div>
+            <span data-design-text-token="label-md" class="font-label text-label-md bg-success-tint text-on-success-tint px-2.5 py-1 rounded-sm border border-ink-border">已達標</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Reminder Toggles -->
+      <section aria-label="到期與政策提醒設定" class="bg-light-surface-container-lowest rounded-md border-2 border-ink-border p-4 flex flex-col gap-3">
+        <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">提醒與通知</h2>
+
+        <label class="flex items-center justify-between gap-3 py-1.5 cursor-pointer">
+          <div>
+            <p data-design-text-token="label-lg" class="font-label text-label-lg">申請截止前 14 天提醒</p>
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">避免錯過租金補貼與地方申辦期限</p>
+          </div>
+          <input type="checkbox" checked class="w-5 h-5 rounded-sm border-2 border-ink-border text-mondrian-blue focus:ring-mondrian-blue">
+        </label>
+
+        <label class="flex items-center justify-between gap-3 py-1.5 border-t border-light-outline-variant cursor-pointer">
+          <div>
+            <p data-design-text-token="label-lg" class="font-label text-label-lg">搬遷設籍滿期倒數通知</p>
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">追蹤新縣市設籍滿 6～10 個月進度</p>
+          </div>
+          <input type="checkbox" checked class="w-5 h-5 rounded-sm border-2 border-ink-border text-mondrian-blue focus:ring-mondrian-blue">
+        </label>
+
+        <label class="flex items-center justify-between gap-3 py-1.5 border-t border-light-outline-variant cursor-pointer">
+          <div>
+            <p data-design-text-token="label-lg" class="font-label text-label-lg">各縣市新制加碼推播</p>
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">生育津貼調高或新開辦補助時通知</p>
+          </div>
+          <input type="checkbox" class="w-5 h-5 rounded-sm border-2 border-ink-border text-mondrian-blue focus:ring-mondrian-blue">
+        </label>
+      </section>
+
+      <!-- Customer Service, Settings & Suggested Tools -->
+      <section aria-label="客服與系統設定" class="bg-light-surface-container-lowest rounded-md border-2 border-ink-border p-4 flex flex-col gap-3">
+        <div class="flex items-center justify-between gap-2">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">客服與設定</h2>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">支援與常用工具</span>
+        </div>
+
+        <div class="flex flex-col divide-y divide-light-outline-variant">
+          <a href="../customer-support/CustomerSupport.html" class="py-2.5 flex items-center justify-between gap-3 text-left hover:bg-light-surface-container-low transition-colors duration-state-change">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-sm bg-mondrian-blue text-on-mondrian-blue border-2 border-ink-border flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">support_agent</span>
+              </div>
+              <div>
+                <p data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">線上客服與補助諮詢</p>
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">資格疑問、文件補件或申辦進度協助</p>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant shrink-0" aria-hidden="true">chevron_right</span>
+          </a>
+
+          <a href="../settings/Settings.html" class="py-2.5 flex items-center justify-between gap-3 text-left hover:bg-light-surface-container-low transition-colors duration-state-change">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-sm bg-mondrian-yellow text-on-mondrian-yellow border-2 border-ink-border flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
+              </div>
+              <div>
+                <p data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">系統設定</p>
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">帳號安全、通知頻率與隱私權限</p>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant shrink-0" aria-hidden="true">chevron_right</span>
+          </a>
+
+          <a href="../document-vault/DocumentVault.html" class="py-2.5 flex items-center justify-between gap-3 text-left hover:bg-light-surface-container-low transition-colors duration-state-change">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-sm bg-light-surface-container-low text-light-on-surface border-2 border-ink-border flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">folder_shared</span>
+              </div>
+              <div>
+                <p data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">常用證件與文件匣</p>
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">集中收納戶口名簿、租約與產檢證明</p>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant shrink-0" aria-hidden="true">chevron_right</span>
+          </a>
+
+          <a href="../subsidy-summary/SubsidySummary.html" class="pt-2.5 flex items-center justify-between gap-3 text-left hover:bg-light-surface-container-low transition-colors duration-state-change">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-sm bg-light-surface-container-low text-light-on-surface border-2 border-ink-border flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">summarize</span>
+              </div>
+              <div>
+                <p data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">匯出伴侶補助試算摘要</p>
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">產生縣市比較簡報與搬遷前檢查表</p>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant shrink-0" aria-hidden="true">chevron_right</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Account Actions -->
+      <section aria-label="帳號管理" class="flex flex-col gap-gutter-sm">
+        <a href="../partner-unbind/PartnerUnbind.html" class="w-full py-2.5 px-4 rounded bg-light-surface-container-lowest text-mondrian-red border-2 border-ink-border hover:bg-mondrian-red-tint transition-colors duration-state-change text-center">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">解除伴侶共享綁定</span>
+        </a>
+      </section>
+
+    </main>
+
+    <!-- Shared Bottom Navigation -->
+    <nav aria-label="主要導覽" class="fixed bottom-0 left-0 right-0 max-w-md mx-auto z-30 bg-light-surface-container-lowest border-t-2 border-ink-border grid grid-cols-4">
+      <a href="../home-overview/HomeOverview.html" class="py-2.5 px-1 flex flex-col items-center justify-center gap-0.5 text-light-on-surface border-r border-light-outline-variant hover:bg-light-surface-container-low">
+        <span class="material-symbols-outlined text-[20px]">home</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">首頁</span>
+      </a>
+      <a href="../blueprint-ledger/BlueprintLedger.html" class="py-2.5 px-1 flex flex-col items-center justify-center gap-0.5 text-light-on-surface border-r border-light-outline-variant hover:bg-light-surface-container-low">
+        <span class="material-symbols-outlined text-[20px]">account_balance_wallet</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">藍圖賬本</span>
+      </a>
+      <a href="../subsidy-tracker/SubsidyTracker.html" class="py-2.5 px-1 flex flex-col items-center justify-center gap-0.5 text-light-on-surface border-r border-light-outline-variant hover:bg-light-surface-container-low">
+        <span class="material-symbols-outlined text-[20px]">checklist</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">補助清單</span>
+      </a>
+      <a href="../my-profile/MyProfile.html" aria-current="page" class="py-2.5 px-1 flex flex-col items-center justify-center gap-0.5 bg-mondrian-blue text-on-mondrian-blue">
+        <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;">person</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">我</span>
+      </a>
+    </nav>
+
+  </div>
+
+
+</body></html>

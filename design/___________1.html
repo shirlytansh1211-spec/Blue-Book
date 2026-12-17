@@ -1,0 +1,392 @@
+<!DOCTYPE html><html lang="zh-Hant"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>藍圖賬 — 記一筆</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="29c26e0433460390===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'mondrian-blue': '#0B4F9C',
+        'on-mondrian-blue': '#FFFFFF',
+        'mondrian-blue-tint': '#ECF0FF',
+        'on-mondrian-blue-tint': '#001B3E',
+        'mondrian-red': '#C81E1E',
+        'on-mondrian-red': '#FFFFFF',
+        'mondrian-red-tint': '#FFEDEA',
+        'on-mondrian-red-tint': '#410002',
+        'mondrian-yellow': '#F2B705',
+        'on-mondrian-yellow': '#181C22',
+        'mondrian-yellow-tint': '#FFEFD4',
+        'on-mondrian-yellow-tint': '#251A00',
+        'ink-border': '#181C22',
+        'success': '#146C2E',
+        'on-success': '#FFFFFF',
+        'success-tint': '#E6F4EA',
+        'on-success-tint': '#0D3B18',
+        'light-primary': '#003875',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0B4F9C',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#B90E15',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFEDEA',
+        'light-on-secondary-container': '#410002',
+        'light-tertiary': '#4B3600',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDF9D',
+        'light-on-tertiary-container': '#251A00',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F9F9FF',
+        'light-on-background': '#181C22',
+        'light-surface': '#F9F9FF',
+        'light-surface-dim': '#D8DAE2',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F3FC',
+        'light-surface-container': '#ECEDF6',
+        'light-surface-container-high': '#E6E8F0',
+        'light-surface-container-highest': '#E0E2EA',
+        'light-on-surface': '#181C22',
+        'light-surface-variant': '#DFE2EF',
+        'light-on-surface-variant': '#424751',
+        'light-outline': '#737782',
+        'light-outline-variant': '#C2C6D3',
+        'light-inverse-surface': '#2D3037',
+        'light-inverse-on-surface': '#EFF0F9',
+        'light-inverse-primary': '#AAC7FF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&amp;family=Noto+Sans+TC:wght@400;500;700&amp;family=Red+Hat+Text:wght@600;700&amp;family=Source+Code+Pro:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    body { font-family: 'Instrument Sans', 'Noto Sans TC', sans-serif; }
+    .mondrian-shadow { box-shadow: 2px 2px 0px #181C22; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background">
+  <div class="min-h-screen max-w-md mx-auto bg-light-surface flex flex-col border-x border-light-outline-variant">
+
+    <!-- Contextual Header -->
+    <header class="sticky top-0 z-20 bg-light-surface-container-lowest border-b-2 border-ink-border px-page-margin py-3 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <a href="../blueprint-ledger/BlueprintLedger.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="返回藍圖賬本" class="inline-flex items-center justify-center w-9 h-9 rounded bg-light-surface-container-lowest text-light-on-surface border-2 border-ink-border hover:bg-mondrian-blue-tint transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[18px]">arrow_back</span>
+        </a>
+        <div class="flex flex-col">
+          <h1 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface leading-none">記一筆</h1>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant mt-0.5">記錄伴侶收支或補助入帳</span>
+        </div>
+      </div>
+
+      <span data-design-text-token="label-sm" class="font-label text-label-sm bg-mondrian-yellow text-on-mondrian-yellow px-2.5 py-1 rounded-sm border border-ink-border">共同賬本</span>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin pt-gutter-lg pb-24 flex flex-col gap-gutter-lg">
+
+      <!-- Entry Type Segmented Control -->
+      <div role="tablist" aria-label="收支類型" class="grid grid-cols-2 border-2 border-ink-border rounded bg-light-surface-container-lowest overflow-hidden">
+        <button type="button" role="tab" id="type-expense" aria-selected="true" onclick="setEntryType(&#39;expense&#39;)" class="py-2.5 px-3 bg-mondrian-red text-on-mondrian-red border-r-2 border-ink-border inline-flex items-center justify-center gap-1.5">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">north_east</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">婚育支出</span>
+        </button>
+        <button type="button" role="tab" id="type-income" aria-selected="false" onclick="setEntryType(&#39;income&#39;)" class="py-2.5 px-3 bg-light-surface-container-lowest text-light-on-surface inline-flex items-center justify-center gap-1.5 hover:bg-light-surface-container-low">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">south_west</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">補助入帳</span>
+        </button>
+      </div>
+
+      <!-- Amount Card -->
+      <section aria-label="輸入金額" class="bg-light-surface-container-lowest rounded-md border-2 border-ink-border mondrian-shadow p-4 flex flex-col gap-3">
+        <div class="flex items-center justify-between gap-2">
+          <label for="amount-input" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">金額（新台幣）</label>
+          <span id="amount-badge" data-design-text-token="label-sm" class="font-label text-label-sm bg-mondrian-red-tint text-on-mondrian-red-tint px-2 py-0.5 rounded-sm border border-mondrian-red">支出項目</span>
+        </div>
+
+        <div class="flex items-baseline gap-2 border-b-2 border-ink-border pb-2">
+          <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">NT$</span>
+          <input id="amount-input" type="number" value="6000" class="w-full border-0 p-0 bg-transparent font-display text-display-lg-mobile text-light-on-surface tabular-nums focus:ring-0">
+        </div>
+
+        <div class="flex items-center gap-2 flex-wrap">
+          <button type="button" onclick="setAmount(1500)" class="px-2.5 py-1 rounded-sm bg-light-surface-container-low text-light-on-surface border border-ink-border hover:bg-mondrian-yellow-tint">
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums">$1,500</span>
+          </button>
+          <button type="button" onclick="setAmount(3000)" class="px-2.5 py-1 rounded-sm bg-light-surface-container-low text-light-on-surface border border-ink-border hover:bg-mondrian-yellow-tint">
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums">$3,000</span>
+          </button>
+          <button type="button" onclick="setAmount(6500)" class="px-2.5 py-1 rounded-sm bg-light-surface-container-low text-light-on-surface border border-ink-border hover:bg-mondrian-yellow-tint">
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums">$6,500</span>
+          </button>
+          <button type="button" onclick="setAmount(24000)" class="px-2.5 py-1 rounded-sm bg-light-surface-container-low text-light-on-surface border border-ink-border hover:bg-mondrian-yellow-tint">
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums">$24,000</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Category Picker -->
+      <section aria-label="選擇分類" class="flex flex-col gap-2">
+        <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">選擇分類</span>
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <button type="button" onclick="selectCategory(this)" class="entry-cat py-2.5 px-3 rounded-sm bg-mondrian-blue text-on-mondrian-blue border-2 border-ink-border flex items-center gap-2">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">apartment</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">固定居住</span>
+          </button>
+          <button type="button" onclick="selectCategory(this)" class="entry-cat py-2.5 px-3 rounded-sm bg-light-surface-container-lowest text-light-on-surface border border-ink-border flex items-center gap-2 hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">medical_services</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">備孕醫療</span>
+          </button>
+          <button type="button" onclick="selectCategory(this)" class="entry-cat py-2.5 px-3 rounded-sm bg-light-surface-container-lowest text-light-on-surface border border-ink-border flex items-center gap-2 hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">child_friendly</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">育兒托育</span>
+          </button>
+          <button type="button" onclick="selectCategory(this)" class="entry-cat py-2.5 px-3 rounded-sm bg-light-surface-container-lowest text-light-on-surface border border-ink-border flex items-center gap-2 hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">favorite</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">婚禮籌備</span>
+          </button>
+          <button type="button" onclick="selectCategory(this)" class="entry-cat py-2.5 px-3 rounded-sm bg-light-surface-container-lowest text-light-on-surface border border-ink-border flex items-center gap-2 hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">shopping_bag</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">餐飲採買</span>
+          </button>
+          <button type="button" onclick="selectCategory(this)" class="entry-cat py-2.5 px-3 rounded-sm bg-light-surface-container-lowest text-light-on-surface border border-ink-border flex items-center gap-2 hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">directions_subway</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">交通通勤</span>
+          </button>
+          <button type="button" onclick="selectCategory(this)" class="entry-cat py-2.5 px-3 rounded-sm bg-light-surface-container-lowest text-light-on-surface border border-ink-border flex items-center gap-2 hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">savings</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">共同儲蓄</span>
+          </button>
+          <button type="button" onclick="selectCategory(this)" class="entry-cat py-2.5 px-3 rounded-sm bg-light-surface-container-lowest text-light-on-surface border border-ink-border flex items-center gap-2 hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">payments</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">雙方薪資</span>
+          </button>
+          <button type="button" onclick="selectCategory(this)" class="entry-cat py-2.5 px-3 rounded-sm bg-light-surface-container-lowest text-light-on-surface border border-ink-border flex items-center gap-2 hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">account_balance</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">政府補助</span>
+          </button>
+          <button type="button" onclick="selectCategory(this)" class="entry-cat py-2.5 px-3 rounded-sm bg-light-surface-container-lowest text-light-on-surface border border-ink-border flex items-center gap-2 hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">more_horiz</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">其他收支</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Entry Details Form -->
+      <section aria-label="明細資訊" class="bg-light-surface-container-lowest rounded-md border-2 border-ink-border p-4 flex flex-col gap-3">
+        <div class="flex flex-col gap-1">
+          <label for="partner-subcat" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">細項分類</label>
+          <select id="partner-subcat" class="w-full rounded-sm border border-ink-border bg-light-surface-container-low font-body text-body-md py-2 px-2.5">
+            <optgroup label="【支出】居住與家庭固定">
+              <option value="rent">共同房租、房貸與管理費</option>
+              <option value="utilities">水電、瓦斯、網路與第四台</option>
+              <option value="furniture">家具家電添購與居家修繕</option>
+              <option value="moving">搬家費用與租屋押金</option>
+            </optgroup>
+            <optgroup label="【支出】婚禮、備孕與育兒">
+              <option value="maternity" selected>產檢自費、葉酸與孕期營養品</option>
+              <option value="fertility">備孕檢查、試管／人工生殖醫療</option>
+              <option value="wedding">婚紗攝影、喜餅與宴客訂金</option>
+              <option value="childcare">準公托／保母月費與托育用品</option>
+              <option value="baby-gear">嬰兒推車、汽座、奶粉與尿布</option>
+            </optgroup>
+            <optgroup label="【支出】飲食、交通與生活">
+              <option value="food">共同三餐外食與家庭聚餐</option>
+              <option value="grocery">超市生鮮、量販日用品採買</option>
+              <option value="commute">雙人交通通勤（TPASS / 油資停車）</option>
+              <option value="leisure">雙人旅遊、約會與影音訂閱</option>
+              <option value="family">雙方孝親費、紅白包與禮金</option>
+            </optgroup>
+            <optgroup label="【支出】儲蓄、保險與稅費">
+              <option value="savings">共同購屋頭期款／育兒基金儲蓄</option>
+              <option value="insurance">夫妻與新生兒商業保險保費</option>
+              <option value="tax">綜合所得稅、房屋稅與規費</option>
+              <option value="other-expense">其他伴侶共同支出</option>
+            </optgroup>
+            <optgroup label="【收入】政府婚育與租屋補助">
+              <option value="subsidy-rent">300 億元中央租金補貼入帳</option>
+              <option value="subsidy-birth">地方政府生育獎勵金入帳</option>
+              <option value="subsidy-labor">勞保／國保生育給付入帳</option>
+              <option value="subsidy-care">育兒津貼／托育補助入帳</option>
+              <option value="subsidy-fertility">衛福部試管嬰兒／凍卵補助</option>
+              <option value="subsidy-taxi">好孕專車／孕婦產檢乘車補助</option>
+            </optgroup>
+            <optgroup label="【收入】雙方薪資與理財">
+              <option value="salary-both">雙方本業月薪與加班費</option>
+              <option value="bonus-both">年終獎金、績效分紅與津貼</option>
+              <option value="invest-both">共同投資股息、定存利息</option>
+              <option value="gift-income">結婚禮金與親友祝賀紅包</option>
+              <option value="other-income">其他共同收入</option>
+            </optgroup>
+          </select>
+        </div>
+
+        <div class="flex flex-col gap-1">
+          <label for="item-title" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">項目名稱</label>
+          <input id="item-title" type="text" value="產檢與葉酸營養品" class="w-full rounded-sm border border-ink-border bg-light-surface-container-low font-body text-body-md py-2 px-3">
+        </div>
+
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <div class="flex flex-col gap-1">
+            <label for="item-date" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">日期</label>
+            <input id="item-date" type="date" value="2026-12-14" class="w-full rounded-sm border border-ink-border bg-light-surface-container-low font-body text-body-md py-2 px-2.5">
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <label for="item-account" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">賬戶</label>
+            <select id="item-account" class="w-full rounded-sm border border-ink-border bg-light-surface-container-low font-body text-body-md py-2 px-2.5">
+              <option selected>伴侶共同帳戶</option>
+              <option>陳先生帳戶</option>
+              <option>林小姐帳戶</option>
+              <option>政府補助專戶</option>
+            </select>
+          </div>
+        </div>
+
+        <label class="flex items-center justify-between gap-3 pt-2 border-t border-light-outline-variant cursor-pointer">
+          <div>
+            <p data-design-text-token="label-lg" class="font-label text-label-lg">自動扣抵本月對應補助</p>
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">同步計入「實質淨負擔」減壓比例</p>
+          </div>
+          <input type="checkbox" checked class="w-5 h-5 rounded-sm border-2 border-ink-border text-mondrian-blue focus:ring-mondrian-blue">
+        </label>
+      </section>
+
+      <!-- Save CTA -->
+      <div class="flex flex-col gap-2.5">
+        <a href="../blueprint-ledger/BlueprintLedger.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded bg-mondrian-blue text-on-mondrian-blue border-2 border-ink-border mondrian-shadow hover:bg-light-primary transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">儲存並加入藍圖賬本</span>
+        </a>
+
+        <a href="../ledger-book/LedgerBook.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-light-surface-container-lowest text-light-on-surface border-2 border-ink-border hover:bg-light-surface-container-low transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">receipt_long</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">查看伴侶收支記賬本</span>
+        </a>
+      </div>
+
+    </main>
+
+    <!-- Shared Bottom Navigation -->
+    <nav aria-label="主要導覽" class="fixed bottom-0 left-0 right-0 max-w-md mx-auto z-30 bg-light-surface-container-lowest border-t-2 border-ink-border grid grid-cols-4">
+      <a href="../home-overview/HomeOverview.html" class="py-2.5 px-1 flex flex-col items-center justify-center gap-0.5 text-light-on-surface border-r border-light-outline-variant hover:bg-light-surface-container-low">
+        <span class="material-symbols-outlined text-[20px]">home</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">首頁</span>
+      </a>
+      <a href="../blueprint-ledger/BlueprintLedger.html" aria-current="page" class="py-2.5 px-1 flex flex-col items-center justify-center gap-0.5 bg-mondrian-blue text-on-mondrian-blue border-r border-ink-border">
+        <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;">account_balance_wallet</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">藍圖賬本</span>
+      </a>
+      <a href="../subsidy-tracker/SubsidyTracker.html" class="py-2.5 px-1 flex flex-col items-center justify-center gap-0.5 text-light-on-surface border-r border-light-outline-variant hover:bg-light-surface-container-low">
+        <span class="material-symbols-outlined text-[20px]">checklist</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">補助清單</span>
+      </a>
+      <a href="../my-profile/MyProfile.html" class="py-2.5 px-1 flex flex-col items-center justify-center gap-0.5 text-light-on-surface hover:bg-light-surface-container-low">
+        <span class="material-symbols-outlined text-[20px]">person</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">我</span>
+      </a>
+    </nav>
+
+  </div>
+
+  <script>
+    function setEntryType(type) {
+      const expBtn = document.getElementById('type-expense');
+      const incBtn = document.getElementById('type-income');
+      const badge = document.getElementById('amount-badge');
+
+      if (type === 'expense') {
+        expBtn.className = 'py-2.5 px-3 bg-mondrian-red text-on-mondrian-red border-r-2 border-ink-border inline-flex items-center justify-center gap-1.5';
+        incBtn.className = 'py-2.5 px-3 bg-light-surface-container-lowest text-light-on-surface inline-flex items-center justify-center gap-1.5 hover:bg-light-surface-container-low';
+        badge.className = 'font-label text-label-sm bg-mondrian-red-tint text-on-mondrian-red-tint px-2 py-0.5 rounded-sm border border-mondrian-red';
+        badge.textContent = '支出項目';
+      } else {
+        incBtn.className = 'py-2.5 px-3 bg-mondrian-blue text-on-mondrian-blue inline-flex items-center justify-center gap-1.5';
+        expBtn.className = 'py-2.5 px-3 bg-light-surface-container-lowest text-light-on-surface border-r-2 border-ink-border inline-flex items-center justify-center gap-1.5 hover:bg-light-surface-container-low';
+        badge.className = 'font-label text-label-sm bg-mondrian-blue-tint text-on-mondrian-blue-tint px-2 py-0.5 rounded-sm border border-ink-border';
+        badge.textContent = '補助入帳';
+      }
+    }
+
+    function setAmount(val) {
+      document.getElementById('amount-input').value = val;
+    }
+
+    function selectCategory(btn) {
+      document.querySelectorAll('.entry-cat').forEach(el => {
+        el.classList.remove('bg-mondrian-blue', 'text-on-mondrian-blue', 'border-2');
+        el.classList.add('bg-light-surface-container-lowest', 'text-light-on-surface', 'border');
+      });
+      btn.classList.remove('bg-light-surface-container-lowest', 'text-light-on-surface', 'border');
+      btn.classList.add('bg-mondrian-blue', 'text-on-mondrian-blue', 'border-2');
+    }
+  </script>
+
+
+</body></html>

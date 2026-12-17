@@ -1,0 +1,6 @@
+{
+  "name": "藍圖賬 — 青年婚育補助指南",
+  "description": "青年婚育補助試算、全台縣市補助比較與伴侶共同收支賬本。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

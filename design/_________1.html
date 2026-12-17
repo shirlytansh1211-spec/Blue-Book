@@ -1,0 +1,426 @@
+<!DOCTYPE html><html lang="zh-Hant"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>藍圖賬 — 特約醫療院所查詢</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="29c26e0433460390===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'mondrian-blue': '#0B4F9C',
+        'on-mondrian-blue': '#FFFFFF',
+        'mondrian-blue-tint': '#ECF0FF',
+        'on-mondrian-blue-tint': '#001B3E',
+        'mondrian-red': '#C81E1E',
+        'on-mondrian-red': '#FFFFFF',
+        'mondrian-red-tint': '#FFEDEA',
+        'on-mondrian-red-tint': '#410002',
+        'mondrian-yellow': '#F2B705',
+        'on-mondrian-yellow': '#181C22',
+        'mondrian-yellow-tint': '#FFEFD4',
+        'on-mondrian-yellow-tint': '#251A00',
+        'ink-border': '#181C22',
+        'success': '#146C2E',
+        'on-success': '#FFFFFF',
+        'success-tint': '#E6F4EA',
+        'on-success-tint': '#0D3B18',
+        'light-primary': '#003875',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0B4F9C',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#B90E15',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFEDEA',
+        'light-on-secondary-container': '#410002',
+        'light-tertiary': '#4B3600',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDF9D',
+        'light-on-tertiary-container': '#251A00',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F9F9FF',
+        'light-on-background': '#181C22',
+        'light-surface': '#F9F9FF',
+        'light-surface-dim': '#D8DAE2',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F3FC',
+        'light-surface-container': '#ECEDF6',
+        'light-surface-container-high': '#E6E8F0',
+        'light-surface-container-highest': '#E0E2EA',
+        'light-on-surface': '#181C22',
+        'light-surface-variant': '#DFE2EF',
+        'light-on-surface-variant': '#424751',
+        'light-outline': '#737782',
+        'light-outline-variant': '#C2C6D3',
+        'light-inverse-surface': '#2D3037',
+        'light-inverse-on-surface': '#EFF0F9',
+        'light-inverse-primary': '#AAC7FF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&amp;family=Noto+Sans+TC:wght@400;500;700&amp;family=Red+Hat+Text:wght@600;700&amp;family=Source+Code+Pro:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    body { font-family: 'Instrument Sans', 'Noto Sans TC', sans-serif; }
+    .mondrian-shadow { box-shadow: 2px 2px 0px #181C22; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background">
+  <div class="min-h-screen max-w-md mx-auto bg-light-surface flex flex-col border-x border-light-outline-variant">
+
+    <!-- Contextual Header -->
+    <header class="sticky top-0 z-20 bg-light-surface-container-lowest border-b-2 border-ink-border px-page-margin py-3 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <a href="../subsidy-tracker/SubsidyTracker.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="返回補助清單" class="inline-flex items-center justify-center w-9 h-9 rounded bg-light-surface-container-lowest text-light-on-surface border-2 border-ink-border hover:bg-mondrian-yellow-tint transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[18px]">arrow_back</span>
+        </a>
+        <div class="flex flex-col">
+          <h1 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface leading-none">特約醫療院所</h1>
+          <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant mt-0.5">婚後孕前健檢 · 台北市</p>
+        </div>
+      </div>
+
+      <span data-design-text-token="label-sm" class="font-label text-label-sm bg-mondrian-blue-tint text-on-mondrian-blue-tint px-2.5 py-1 rounded-sm border border-ink-border shrink-0">共 5 家</span>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin pt-gutter-lg pb-24 flex flex-col gap-gutter-lg">
+
+      <!-- Subsidy Info Hero -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-mondrian-blue text-on-mondrian-blue rounded-md border-2 border-ink-border mondrian-shadow p-4 flex flex-col gap-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <span data-design-text-token="label-md" class="font-label text-label-md opacity-90">台北市婚後孕前健康檢查</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm bg-mondrian-yellow text-on-mondrian-yellow px-2 py-0.5 rounded-sm border border-ink-border shrink-0">最高補助 $2,250</span>
+        </div>
+        <p data-design-text-token="headline-md" class="font-headline text-headline-md">免掛號費特約院所清單</p>
+        <p data-design-text-token="body-md" class="font-body text-body-md opacity-90">攜帶夫妻雙方身分證、健保卡與戶口名簿即可預約</p>
+      </article>
+
+      <!-- Search & District Filters -->
+      <section aria-label="搜尋與行政區篩選" class="flex flex-col gap-gutter-sm">
+        <div class="relative flex items-center">
+          <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+          <input id="hospital-search" type="search" oninput="filterHospitals()" placeholder="搜尋醫院名稱、路名或檢查項目" aria-label="搜尋醫院名稱、路名或檢查項目" class="w-full pl-9 pr-3 py-2 rounded-sm border-2 border-ink-border bg-light-surface-container-lowest font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:ring-mondrian-blue focus:border-mondrian-blue">
+        </div>
+
+        <div class="flex items-center gap-2 overflow-x-auto pb-1">
+          <button type="button" onclick="selectDistrict(this, &#39;all&#39;)" aria-pressed="true" class="district-chip shrink-0 px-3 py-1.5 rounded-sm bg-mondrian-blue text-on-mondrian-blue border-2 border-ink-border">
+            <span data-design-text-token="label-md" class="font-label text-label-md">全部 (5)</span>
+          </button>
+          <button type="button" onclick="selectDistrict(this, &#39;中正區&#39;)" aria-pressed="false" class="district-chip shrink-0 px-3 py-1.5 rounded-sm bg-light-surface-container-lowest text-light-on-surface border border-ink-border">
+            <span data-design-text-token="label-md" class="font-label text-label-md">中正區 (2)</span>
+          </button>
+          <button type="button" onclick="selectDistrict(this, &#39;大安區&#39;)" aria-pressed="false" class="district-chip shrink-0 px-3 py-1.5 rounded-sm bg-light-surface-container-lowest text-light-on-surface border border-ink-border">
+            <span data-design-text-token="label-md" class="font-label text-label-md">大安區 (1)</span>
+          </button>
+          <button type="button" onclick="selectDistrict(this, &#39;信義區&#39;)" aria-pressed="false" class="district-chip shrink-0 px-3 py-1.5 rounded-sm bg-light-surface-container-lowest text-light-on-surface border border-ink-border">
+            <span data-design-text-token="label-md" class="font-label text-label-md">信義區 (1)</span>
+          </button>
+          <button type="button" onclick="selectDistrict(this, &#39;中山區&#39;)" aria-pressed="false" class="district-chip shrink-0 px-3 py-1.5 rounded-sm bg-light-surface-container-lowest text-light-on-surface border border-ink-border">
+            <span data-design-text-token="label-md" class="font-label text-label-md">中山區 (1)</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Inline Booking Feedback -->
+      <div id="booking-toast" hidden role="status" class="bg-success-tint text-on-success-tint rounded-md border-2 border-ink-border px-3.5 py-2.5 flex items-center gap-2">
+        <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">event_available</span>
+        <span id="booking-toast-text" data-design-text-token="label-md" class="font-label text-label-md">已開啟院所預約資訊</span>
+      </div>
+
+      <!-- Hospital List -->
+      <section aria-label="特約醫院清單" class="flex flex-col gap-gutter-md">
+
+        <!-- Hospital 1 -->
+        <article data-district="中正區" class="hospital-card bg-light-surface-container-lowest rounded-md border-2 border-ink-border p-4 flex flex-col gap-3">
+          <header class="flex items-start justify-between gap-2">
+            <div class="flex flex-col gap-1">
+              <div class="flex items-center gap-1.5">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm bg-mondrian-blue-tint text-on-mondrian-blue-tint px-2 py-0.5 rounded-sm border border-ink-border">中正區</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm bg-mondrian-yellow-tint text-on-mondrian-yellow-tint px-2 py-0.5 rounded-sm border border-ink-border">含 AMH 檢測</span>
+              </div>
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">國立臺灣大學醫學院附設醫院</h2>
+            </div>
+          </header>
+
+          <div class="flex flex-col gap-1 text-light-on-surface-variant">
+            <div class="flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-[16px] shrink-0" aria-hidden="true">location_on</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md">台北市中正區中山南路 7 號</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-[16px] shrink-0" aria-hidden="true">call</span>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums">02-2312-3456</span>
+            </div>
+          </div>
+
+          <footer class="pt-2 border-t border-light-outline-variant flex items-center justify-between gap-2">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">家醫科 / 婦產科 · 需電話預約</span>
+            <button type="button" onclick="bookHospital(&#39;國立臺灣大學醫學院附設醫院&#39;)" class="inline-flex items-center gap-1 px-3 py-1.5 rounded bg-mondrian-blue text-on-mondrian-blue border border-ink-border shrink-0">
+              <span class="material-symbols-outlined text-[15px]" aria-hidden="true">calendar_month</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">預約健檢</span>
+            </button>
+          </footer>
+        </article>
+
+        <!-- Hospital 2 -->
+        <article data-district="中正區" class="hospital-card bg-light-surface-container-lowest rounded-md border-2 border-ink-border p-4 flex flex-col gap-3">
+          <header class="flex items-start justify-between gap-2">
+            <div class="flex flex-col gap-1">
+              <div class="flex items-center gap-1.5">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm bg-mondrian-blue-tint text-on-mondrian-blue-tint px-2 py-0.5 rounded-sm border border-ink-border">中正區</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm bg-success-tint text-on-success-tint px-2 py-0.5 rounded-sm">全額補助項目</span>
+              </div>
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">臺北市立聯合醫院婦幼院區</h2>
+            </div>
+          </header>
+
+          <div class="flex flex-col gap-1 text-light-on-surface-variant">
+            <div class="flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-[16px] shrink-0" aria-hidden="true">location_on</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md">台北市中正區福州街 12 號</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-[16px] shrink-0" aria-hidden="true">call</span>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums">02-2391-6470</span>
+            </div>
+          </div>
+
+          <footer class="pt-2 border-t border-light-outline-variant flex items-center justify-between gap-2">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">婚後孕前門診 · 可網路掛號</span>
+            <button type="button" onclick="bookHospital(&#39;臺北市立聯合醫院婦幼院區&#39;)" class="inline-flex items-center gap-1 px-3 py-1.5 rounded bg-mondrian-blue text-on-mondrian-blue border border-ink-border shrink-0">
+              <span class="material-symbols-outlined text-[15px]" aria-hidden="true">calendar_month</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">預約健檢</span>
+            </button>
+          </footer>
+        </article>
+
+        <!-- Hospital 3 -->
+        <article data-district="大安區" class="hospital-card bg-light-surface-container-lowest rounded-md border-2 border-ink-border p-4 flex flex-col gap-3">
+          <header class="flex items-start justify-between gap-2">
+            <div class="flex flex-col gap-1">
+              <div class="flex items-center gap-1.5">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm bg-mondrian-blue-tint text-on-mondrian-blue-tint px-2 py-0.5 rounded-sm border border-ink-border">大安區</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm bg-mondrian-yellow-tint text-on-mondrian-yellow-tint px-2 py-0.5 rounded-sm border border-ink-border">含 AMH 檢測</span>
+              </div>
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">國泰綜合醫院</h2>
+            </div>
+          </header>
+
+          <div class="flex flex-col gap-1 text-light-on-surface-variant">
+            <div class="flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-[16px] shrink-0" aria-hidden="true">location_on</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md">台北市大安區仁愛路四段 280 號</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-[16px] shrink-0" aria-hidden="true">call</span>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums">02-2708-2121</span>
+            </div>
+          </div>
+
+          <footer class="pt-2 border-t border-light-outline-variant flex items-center justify-between gap-2">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">生殖醫學中心 · 可網路掛號</span>
+            <button type="button" onclick="bookHospital(&#39;國泰綜合醫院&#39;)" class="inline-flex items-center gap-1 px-3 py-1.5 rounded bg-mondrian-blue text-on-mondrian-blue border border-ink-border shrink-0">
+              <span class="material-symbols-outlined text-[15px]" aria-hidden="true">calendar_month</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">預約健檢</span>
+            </button>
+          </footer>
+        </article>
+
+        <!-- Hospital 4 -->
+        <article data-district="信義區" class="hospital-card bg-light-surface-container-lowest rounded-md border-2 border-ink-border p-4 flex flex-col gap-3">
+          <header class="flex items-start justify-between gap-2">
+            <div class="flex flex-col gap-1">
+              <div class="flex items-center gap-1.5">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm bg-mondrian-blue-tint text-on-mondrian-blue-tint px-2 py-0.5 rounded-sm border border-ink-border">信義區</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm bg-success-tint text-on-success-tint px-2 py-0.5 rounded-sm">週六上午開診</span>
+              </div>
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">臺北醫學大學附設醫院</h2>
+            </div>
+          </header>
+
+          <div class="flex flex-col gap-1 text-light-on-surface-variant">
+            <div class="flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-[16px] shrink-0" aria-hidden="true">location_on</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md">台北市信義區吳興街 252 號</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-[16px] shrink-0" aria-hidden="true">call</span>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums">02-2737-2181</span>
+            </div>
+          </div>
+
+          <footer class="pt-2 border-t border-light-outline-variant flex items-center justify-between gap-2">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">夫妻雙人套檢 · 可網路掛號</span>
+            <button type="button" onclick="bookHospital(&#39;臺北醫學大學附設醫院&#39;)" class="inline-flex items-center gap-1 px-3 py-1.5 rounded bg-mondrian-blue text-on-mondrian-blue border border-ink-border shrink-0">
+              <span class="material-symbols-outlined text-[15px]" aria-hidden="true">calendar_month</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">預約健檢</span>
+            </button>
+          </footer>
+        </article>
+
+        <!-- Hospital 5 -->
+        <article data-district="中山區" class="hospital-card bg-light-surface-container-lowest rounded-md border-2 border-ink-border p-4 flex flex-col gap-3">
+          <header class="flex items-start justify-between gap-2">
+            <div class="flex flex-col gap-1">
+              <div class="flex items-center gap-1.5">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm bg-mondrian-blue-tint text-on-mondrian-blue-tint px-2 py-0.5 rounded-sm border border-ink-border">中山區</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm bg-mondrian-yellow-tint text-on-mondrian-yellow-tint px-2 py-0.5 rounded-sm border border-ink-border">含 AMH 檢測</span>
+              </div>
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">馬偕紀念醫院（臺北院區）</h2>
+            </div>
+          </header>
+
+          <div class="flex flex-col gap-1 text-light-on-surface-variant">
+            <div class="flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-[16px] shrink-0" aria-hidden="true">location_on</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md">台北市中山區中山北路二段 92 號</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-[16px] shrink-0" aria-hidden="true">call</span>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums">02-2543-3535</span>
+            </div>
+          </div>
+
+          <footer class="pt-2 border-t border-light-outline-variant flex items-center justify-between gap-2">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">健檢中心 · 可電話與網路預約</span>
+            <button type="button" onclick="bookHospital(&#39;馬偕紀念醫院（臺北院區）&#39;)" class="inline-flex items-center gap-1 px-3 py-1.5 rounded bg-mondrian-blue text-on-mondrian-blue border border-ink-border shrink-0">
+              <span class="material-symbols-outlined text-[15px]" aria-hidden="true">calendar_month</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">預約健檢</span>
+            </button>
+          </footer>
+        </article>
+
+      </section>
+
+    </main>
+
+    <!-- Shared Bottom Navigation -->
+    <nav aria-label="主要導覽" class="fixed bottom-0 left-0 right-0 max-w-md mx-auto z-30 bg-light-surface-container-lowest border-t-2 border-ink-border grid grid-cols-4">
+      <a href="../home-overview/HomeOverview.html" class="py-2.5 px-1 flex flex-col items-center justify-center gap-0.5 text-light-on-surface border-r border-light-outline-variant hover:bg-light-surface-container-low">
+        <span class="material-symbols-outlined text-[20px]">home</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">首頁</span>
+      </a>
+      <a href="../blueprint-ledger/BlueprintLedger.html" class="py-2.5 px-1 flex flex-col items-center justify-center gap-0.5 text-light-on-surface border-r border-light-outline-variant hover:bg-light-surface-container-low">
+        <span class="material-symbols-outlined text-[20px]">account_balance_wallet</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">藍圖賬本</span>
+      </a>
+      <a href="../subsidy-tracker/SubsidyTracker.html" aria-current="page" class="py-2.5 px-1 flex flex-col items-center justify-center gap-0.5 bg-mondrian-blue text-on-mondrian-blue border-r border-light-outline-variant">
+        <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;">checklist</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">補助清單</span>
+      </a>
+      <a href="../my-profile/MyProfile.html" class="py-2.5 px-1 flex flex-col items-center justify-center gap-0.5 text-light-on-surface hover:bg-light-surface-container-low">
+        <span class="material-symbols-outlined text-[20px]">person</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">我</span>
+      </a>
+    </nav>
+
+  </div>
+
+  <script>
+    var activeDistrict = 'all';
+
+    function selectDistrict(btn, district) {
+      activeDistrict = district;
+      document.querySelectorAll('.district-chip').forEach(function (c) {
+        c.setAttribute('aria-pressed', 'false');
+        c.classList.remove('bg-mondrian-blue', 'text-on-mondrian-blue', 'border-2');
+        c.classList.add('bg-light-surface-container-lowest', 'text-light-on-surface', 'border');
+      });
+      btn.setAttribute('aria-pressed', 'true');
+      btn.classList.remove('bg-light-surface-container-lowest', 'text-light-on-surface', 'border');
+      btn.classList.add('bg-mondrian-blue', 'text-on-mondrian-blue', 'border-2');
+      filterHospitals();
+    }
+
+    function filterHospitals() {
+      var query = (document.getElementById('hospital-search').value || '').trim().toLowerCase();
+      document.querySelectorAll('.hospital-card').forEach(function (card) {
+        var districtMatch = activeDistrict === 'all' || card.getAttribute('data-district') === activeDistrict;
+        var textMatch = !query || card.textContent.toLowerCase().indexOf(query) !== -1;
+        if (districtMatch && textMatch) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    }
+
+    function bookHospital(name) {
+      var toast = document.getElementById('booking-toast');
+      var toastText = document.getElementById('booking-toast-text');
+      if (toast && toastText) {
+        toastText.textContent = '已選擇「' + name + '」，請攜帶身分證與健保卡前往預約';
+        toast.hidden = false;
+      }
+    }
+  </script>
+
+
+</body></html>

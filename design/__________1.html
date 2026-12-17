@@ -1,0 +1,633 @@
+<!DOCTYPE html><html lang="zh-Hant"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>藍圖賬 — 補助清單與全台總覽</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="29c26e0433460390===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'mondrian-blue': '#0B4F9C',
+        'on-mondrian-blue': '#FFFFFF',
+        'mondrian-blue-tint': '#ECF0FF',
+        'on-mondrian-blue-tint': '#001B3E',
+        'mondrian-red': '#C81E1E',
+        'on-mondrian-red': '#FFFFFF',
+        'mondrian-red-tint': '#FFEDEA',
+        'on-mondrian-red-tint': '#410002',
+        'mondrian-yellow': '#F2B705',
+        'on-mondrian-yellow': '#181C22',
+        'mondrian-yellow-tint': '#FFEFD4',
+        'on-mondrian-yellow-tint': '#251A00',
+        'ink-border': '#181C22',
+        'success': '#146C2E',
+        'on-success': '#FFFFFF',
+        'success-tint': '#E6F4EA',
+        'on-success-tint': '#0D3B18',
+        'light-primary': '#003875',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0B4F9C',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#B90E15',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFEDEA',
+        'light-on-secondary-container': '#410002',
+        'light-tertiary': '#4B3600',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDF9D',
+        'light-on-tertiary-container': '#251A00',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F9F9FF',
+        'light-on-background': '#181C22',
+        'light-surface': '#F9F9FF',
+        'light-surface-dim': '#D8DAE2',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F3FC',
+        'light-surface-container': '#ECEDF6',
+        'light-surface-container-high': '#E6E8F0',
+        'light-surface-container-highest': '#E0E2EA',
+        'light-on-surface': '#181C22',
+        'light-surface-variant': '#DFE2EF',
+        'light-on-surface-variant': '#424751',
+        'light-outline': '#737782',
+        'light-outline-variant': '#C2C6D3',
+        'light-inverse-surface': '#2D3037',
+        'light-inverse-on-surface': '#EFF0F9',
+        'light-inverse-primary': '#AAC7FF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&amp;family=Noto+Sans+TC:wght@400;500;700&amp;family=Red+Hat+Text:wght@600;700&amp;family=Source+Code+Pro:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    body { font-family: 'Instrument Sans', 'Noto Sans TC', sans-serif; }
+    .mondrian-shadow { box-shadow: 2px 2px 0px #181C22; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background">
+  <div class="min-h-screen max-w-md mx-auto bg-light-surface flex flex-col border-x border-light-outline-variant">
+
+    <!-- Shared App Header (shows Filter button when in 全台總覽 mode) -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b-2 border-ink-border px-page-margin py-3 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-sm border-2 border-ink-border bg-mondrian-blue flex items-center justify-center shrink-0 overflow-hidden" aria-hidden="true">
+          <svg viewBox="0 0 24 24" class="w-6 h-6" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="3" y="13" width="4" height="7" fill="#FFFFFF" stroke="#181C22" stroke-width="1.2"></rect>
+            <rect x="10" y="9" width="4" height="11" fill="#F2B705" stroke="#181C22" stroke-width="1.2"></rect>
+            <rect x="17" y="4" width="4" height="16" fill="#C81E1E" stroke="#181C22" stroke-width="1.2"></rect>
+            <path d="M3 9L10 5.5L17 2.5" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+        </div>
+        <div class="flex flex-col">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface leading-none">藍圖賬</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant mt-0.5">青年婚育補助指南</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <a id="header-loc-pill" href="../region-compare/RegionCompare.html" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-sm bg-mondrian-blue-tint text-on-mondrian-blue-tint border border-ink-border">
+          <span class="material-symbols-outlined text-[15px]" aria-hidden="true">location_on</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">台北市 · 新婚</span>
+        </a>
+        <a id="header-notif-btn" href="../notifications/Notifications.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="補助到期提醒" class="inline-flex items-center justify-center w-9 h-9 rounded bg-light-surface-container-lowest text-light-on-surface border-2 border-ink-border hover:bg-mondrian-yellow-tint transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[18px]">notifications</span>
+        </a>
+
+        <!-- Contextual Filter Button (visible in 全台總覽 mode) -->
+        <button id="filter-toggle-btn" data-component-id="button-filter" data-component-type="button" data-component-variant="with-icon" type="button" aria-expanded="false" aria-controls="filter-panel" onclick="toggleFilterPanel()" class="hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-mondrian-blue text-on-mondrian-blue border-2 border-ink-border mondrian-shadow hover:bg-light-primary transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">tune</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">篩選</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Collapsible Filter Panel (for 全台總覽 mode) -->
+    <section id="filter-panel" aria-label="地區與申請條件篩選面板" class="hidden bg-light-surface-container-lowest border-b-2 border-ink-border px-page-margin py-4 flex flex-col gap-4 z-20">
+      <div class="flex flex-col gap-2">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">選擇地區</span>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="setRegionFilter(this, &#39;all&#39;, &#39;全台灣&#39;)" class="reg-opt px-3 py-1.5 rounded-sm bg-mondrian-blue text-on-mondrian-blue border-2 border-ink-border">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">全台灣</span>
+          </button>
+          <button type="button" onclick="setRegionFilter(this, &#39;taipei&#39;, &#39;台北市&#39;)" class="reg-opt px-3 py-1.5 rounded-sm bg-light-surface-container-lowest text-light-on-surface border border-ink-border">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">台北市</span>
+          </button>
+          <button type="button" onclick="setRegionFilter(this, &#39;taoyuan&#39;, &#39;桃園市&#39;)" class="reg-opt px-3 py-1.5 rounded-sm bg-light-surface-container-lowest text-light-on-surface border border-ink-border">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">桃園市</span>
+          </button>
+          <button type="button" onclick="setRegionFilter(this, &#39;hsinchu&#39;, &#39;新竹市&#39;)" class="reg-opt px-3 py-1.5 rounded-sm bg-light-surface-container-lowest text-light-on-surface border border-ink-border">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">新竹市</span>
+          </button>
+          <button type="button" onclick="setRegionFilter(this, &#39;taichung&#39;, &#39;台中市&#39;)" class="reg-opt px-3 py-1.5 rounded-sm bg-light-surface-container-lowest text-light-on-surface border border-ink-border">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">台中市</span>
+          </button>
+          <button type="button" onclick="setRegionFilter(this, &#39;kaohsiung&#39;, &#39;高雄市&#39;)" class="reg-opt px-3 py-1.5 rounded-sm bg-light-surface-container-lowest text-light-on-surface border border-ink-border">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">高雄市</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-2">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">選擇申請條件</span>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="setConditionFilter(this, &#39;all&#39;, &#39;不限條件&#39;)" class="cond-opt px-3 py-1.5 rounded-sm bg-mondrian-yellow text-on-mondrian-yellow border-2 border-ink-border">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">不限條件</span>
+          </button>
+          <button type="button" onclick="setConditionFilter(this, &#39;no-wealth-cap&#39;, &#39;不排富&#39;)" class="cond-opt px-3 py-1.5 rounded-sm bg-light-surface-container-lowest text-light-on-surface border border-ink-border">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">不排富</span>
+          </button>
+          <button type="button" onclick="setConditionFilter(this, &#39;residency-6m&#39;, &#39;設籍滿 6 個月&#39;)" class="cond-opt px-3 py-1.5 rounded-sm bg-light-surface-container-lowest text-light-on-surface border border-ink-border">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">設籍滿 6 個月</span>
+          </button>
+          <button type="button" onclick="setConditionFilter(this, &#39;residency-10m&#39;, &#39;設籍滿 10 個月&#39;)" class="cond-opt px-3 py-1.5 rounded-sm bg-light-surface-container-lowest text-light-on-surface border border-ink-border">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">設籍滿 10 個月</span>
+          </button>
+          <button type="button" onclick="setConditionFilter(this, &#39;newlywed-rent&#39;, &#39;新婚 / 租屋&#39;)" class="cond-opt px-3 py-1.5 rounded-sm bg-light-surface-container-lowest text-light-on-surface border border-ink-border">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">新婚 / 租屋</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-end gap-2 pt-1">
+        <button type="button" onclick="toggleFilterPanel()" class="px-4 py-2 rounded bg-mondrian-blue text-on-mondrian-blue border-2 border-ink-border">
+          <span data-design-text-token="label-md" class="font-label text-label-md">套用並收合</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin pt-gutter-lg pb-24 flex flex-col gap-gutter-lg">
+
+      <!-- Top 2-Mode Switch: 我的申請 vs 全台總覽 -->
+      <div data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon">
+        <div role="tablist" aria-label="補助檢視模式" class="grid grid-cols-2 border-2 border-ink-border rounded bg-light-surface-container-lowest overflow-hidden">
+          <button role="tab" id="mode-tab-my" aria-selected="true" aria-controls="mode-panel-my" onclick="switchMainMode(&#39;my&#39;)" class="py-2.5 px-3 bg-mondrian-blue text-on-mondrian-blue border-r-2 border-ink-border inline-flex items-center justify-center gap-1.5">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">fact_check</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">我的申請</span>
+          </button>
+          <button role="tab" id="mode-tab-overview" aria-selected="false" aria-controls="mode-panel-overview" onclick="switchMainMode(&#39;overview&#39;)" class="py-2.5 px-3 bg-light-surface-container-lowest text-light-on-surface inline-flex items-center justify-center gap-1.5 hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">public</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">全台總覽</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- MODE 1: 我的申請 (Progress + Checklist) -->
+      <section id="mode-panel-my" role="tabpanel" aria-labelledby="mode-tab-my" class="flex flex-col gap-gutter-lg">
+
+        <!-- Progress Summary Banner -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-mondrian-blue text-on-mondrian-blue rounded-md border-2 border-ink-border mondrian-shadow p-4 flex flex-col gap-3">
+          <div class="flex items-center justify-between gap-2">
+            <h1 data-design-text-token="title-lg" class="font-title text-title-lg">我的申請進度</h1>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md bg-mondrian-yellow text-on-mondrian-yellow px-2.5 py-0.5 rounded-sm border border-ink-border tabular-nums">50% 完成</span>
+          </div>
+
+          <div class="w-full h-3 bg-light-surface-container-lowest border border-ink-border rounded-sm overflow-hidden">
+            <div class="w-1/2 h-full bg-mondrian-yellow border-r border-ink-border"></div>
+          </div>
+
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="body-md" class="font-body text-body-md opacity-90">已備齊 3 / 6 項必備文件</span>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums">NT$ 146,000</span>
+          </div>
+        </article>
+
+        <!-- Status Tabs -->
+        <div role="tablist" aria-label="申請狀態" class="grid grid-cols-3 border-2 border-ink-border rounded bg-light-surface-container-lowest overflow-hidden">
+          <button role="tab" aria-selected="true" onclick="filterStatus(this, &#39;todo&#39;)" class="status-tab py-2.5 px-2 bg-mondrian-blue text-on-mondrian-blue border-r-2 border-ink-border text-center">
+            <span data-design-text-token="label-md" class="font-label text-label-md">待申請 (3)</span>
+          </button>
+          <button role="tab" aria-selected="false" onclick="filterStatus(this, &#39;review&#39;)" class="status-tab py-2.5 px-2 bg-light-surface-container-lowest text-light-on-surface border-r-2 border-ink-border text-center hover:bg-light-surface-container-low">
+            <span data-design-text-token="label-md" class="font-label text-label-md">審核中 (1)</span>
+          </button>
+          <button role="tab" aria-selected="false" onclick="filterStatus(this, &#39;done&#39;)" class="status-tab py-2.5 px-2 bg-light-surface-container-lowest text-light-on-surface text-center hover:bg-light-surface-container-low">
+            <span data-design-text-token="label-md" class="font-label text-label-md">已領取 (1)</span>
+          </button>
+        </div>
+
+        <!-- Checklist Cards -->
+        <div class="flex flex-col gap-gutter-md">
+          <!-- Item 1: Urgent Todo -->
+          <article data-status="todo" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="tracker-card bg-light-surface-container-lowest rounded-md border-2 border-ink-border p-4 flex flex-col gap-3">
+            <header class="flex items-start justify-between gap-2">
+              <div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm inline-flex items-center gap-1 bg-mondrian-red text-on-mondrian-red px-2 py-0.5 rounded-sm mb-1">
+                  <span class="material-symbols-outlined text-[13px]" aria-hidden="true">schedule</span>
+                  剩餘 14 天截止
+                </span>
+                <h2 data-design-text-token="title-md" class="font-title text-title-md">300 億元中央擴大租金補貼</h2>
+              </div>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-mondrian-blue tabular-nums">$6,500/月</span>
+            </header>
+
+            <div class="flex flex-col gap-2 bg-light-surface-container-low p-3 rounded-sm border border-light-outline-variant">
+              <label class="flex items-center gap-2.5 cursor-pointer">
+                <input type="checkbox" checked class="w-4 h-4 rounded-sm border-2 border-ink-border text-mondrian-blue focus:ring-mondrian-blue">
+                <span data-design-text-token="body-md" class="font-body text-body-md">租賃契約影本（含出租人姓名）</span>
+              </label>
+              <label class="flex items-center gap-2.5 cursor-pointer">
+                <input type="checkbox" checked class="w-4 h-4 rounded-sm border-2 border-ink-border text-mondrian-blue focus:ring-mondrian-blue">
+                <span data-design-text-token="body-md" class="font-body text-body-md">郵局或銀行存摺封面</span>
+              </label>
+              <label class="flex items-center gap-2.5 cursor-pointer">
+                <input type="checkbox" class="w-4 h-4 rounded-sm border-2 border-ink-border text-mondrian-blue focus:ring-mondrian-blue">
+                <span data-design-text-token="body-md" class="font-body text-body-md">戶口名簿或結婚登記證明</span>
+              </label>
+            </div>
+
+            <footer class="flex items-center justify-between gap-2">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">線上受理：內政部國土署</span>
+              <a href="../subsidy-apply/SubsidyApply.html" class="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-mondrian-blue text-on-mondrian-blue border-2 border-ink-border">
+                <span data-design-text-token="label-md" class="font-label text-label-md">前往線上申請</span>
+              </a>
+            </footer>
+          </article>
+
+          <!-- Item 2: Upcoming Todo -->
+          <article data-status="todo" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="tracker-card bg-light-surface-container-lowest rounded-md border-2 border-ink-border p-4 flex flex-col gap-3">
+            <header class="flex items-start justify-between gap-2">
+              <div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm inline-block bg-mondrian-yellow text-on-mondrian-yellow px-2 py-0.5 rounded-sm border border-ink-border mb-1">待備妥後送件</span>
+                <h2 data-design-text-token="title-md" class="font-title text-title-md">台北市婚後孕前健康檢查補助</h2>
+              </div>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-mondrian-blue tabular-nums">NT$ 2,250</span>
+            </header>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">夫妻雙方設籍台北市即可至特約醫療院所免費檢查，含AMH卵子庫存量檢測。</p>
+            <footer class="flex items-center justify-between gap-2 pt-2 border-t border-light-outline-variant">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">攜帶身分證與健保卡</span>
+              <a href="../partner-hospitals/PartnerHospitals.html" class="inline-flex items-center gap-1 px-3.5 py-1.5 rounded bg-light-surface-container-lowest text-light-on-surface border border-ink-border hover:bg-light-surface-container-low">
+                <span data-design-text-token="label-md" class="font-label text-label-md">查看特約醫院</span>
+              </a>
+            </footer>
+          </article>
+
+          <!-- Item 3: In Review -->
+          <article data-status="review" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="tracker-card hidden bg-light-surface-container-lowest rounded-md border-2 border-ink-border p-4 flex flex-col gap-2">
+            <header class="flex items-start justify-between gap-2">
+              <div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm inline-block bg-mondrian-blue-tint text-on-mondrian-blue-tint px-2 py-0.5 rounded-sm mb-1">審核中 · 預計 14 個工作天</span>
+                <h2 data-design-text-token="title-md" class="font-title text-title-md">新青安首購利息補貼資格預審</h2>
+              </div>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-mondrian-blue tabular-nums">1.775%</span>
+            </header>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">已於 11/24 送出財稅中心所得查調，預計下週二核發資格證明。</p>
+          </article>
+
+          <!-- Item 4: Done -->
+          <article data-status="done" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="tracker-card hidden bg-success-tint text-on-success-tint rounded-md border-2 border-ink-border p-4 flex flex-col gap-2">
+            <header class="flex items-start justify-between gap-2">
+              <div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm inline-block bg-success text-on-success px-2 py-0.5 rounded-sm mb-1">已核發入帳</span>
+                <h2 data-design-text-token="title-md" class="font-title text-title-md">勞保生育給付試算登錄</h2>
+              </div>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums">NT$ 91,600</span>
+            </header>
+            <p data-design-text-token="body-md" class="font-body text-body-md">已完成投保年資確認（滿 280 日），預產期後可一鍵線上申領 2 個月投保薪資。</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- MODE 2: 全台總覽 (Regional Directory + Filter Bar) -->
+      <section id="mode-panel-overview" role="tabpanel" aria-labelledby="mode-tab-overview" class="hidden flex flex-col gap-gutter-md">
+
+        <!-- Active Filter Status Bar -->
+        <div class="flex items-center justify-between gap-2 bg-light-surface-container-low px-3 py-2 rounded-sm border border-ink-border">
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <span id="active-region-badge" data-design-text-token="label-sm" class="font-label text-label-sm bg-mondrian-blue text-on-mondrian-blue px-2 py-0.5 rounded-sm">地區：全台灣</span>
+            <span id="active-cond-badge" data-design-text-token="label-sm" class="font-label text-label-sm bg-mondrian-yellow text-on-mondrian-yellow px-2 py-0.5 rounded-sm border border-ink-border">條件：不限條件</span>
+          </div>
+          <span id="result-count" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">6 筆</span>
+        </div>
+
+        <!-- Regional Cards -->
+        <article data-region="all" data-condition="newlywed-rent" class="overview-card bg-light-surface-container-lowest rounded-md border-2 border-ink-border p-4 flex flex-col gap-2">
+          <header class="flex flex-col gap-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm bg-mondrian-blue text-on-mondrian-blue px-2 py-0.5 rounded-sm whitespace-nowrap">全台灣</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm bg-mondrian-red-tint text-on-mondrian-red-tint px-2 py-0.5 rounded-sm border border-mondrian-red whitespace-nowrap">新婚 1.3 倍</span>
+              </div>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-mondrian-blue tabular-nums whitespace-nowrap">$3,600–8,000/月</span>
+            </div>
+            <h2 data-design-text-token="title-md" class="font-title text-title-md">300 億元中央擴大租金補貼</h2>
+          </header>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">條件：年滿 18 歲租屋族，結婚 2 年內新婚家庭享 1.3 倍加碼，各縣市依地段分級。</p>
+          <footer class="pt-2 border-t border-light-outline-variant flex items-center justify-end">
+            <button type="button" onclick="switchMainMode(&#39;my&#39;)" class="inline-flex items-center gap-1 px-3 py-1.5 rounded bg-mondrian-blue text-on-mondrian-blue border border-ink-border">
+              <span class="material-symbols-outlined text-[15px]" aria-hidden="true">check</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">已在我的申請</span>
+            </button>
+          </footer>
+        </article>
+
+        <article data-region="taipei" data-condition="residency-10m" class="overview-card bg-light-surface-container-lowest rounded-md border-2 border-ink-border p-4 flex flex-col gap-2">
+          <header class="flex flex-col gap-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm bg-mondrian-yellow text-on-mondrian-yellow px-2 py-0.5 rounded-sm border border-ink-border">台北市</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm bg-light-surface-container-low text-light-on-surface px-2 py-0.5 rounded-sm">設籍滿 10 個月</span>
+              </div>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-mondrian-blue tabular-nums whitespace-nowrap">NT$ 40,000</span>
+            </div>
+            <h2 data-design-text-token="title-md" class="font-title text-title-md">台北市第一胎生育獎勵金</h2>
+          </header>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">條件：夫妻任一方設籍北北基桃連續滿 10 個月，且新生兒設籍台北市。</p>
+          <footer class="pt-2 border-t border-light-outline-variant flex items-center justify-end">
+            <button type="button" onclick="switchMainMode(&#39;my&#39;)" class="inline-flex items-center gap-1 px-3 py-1.5 rounded bg-light-surface-container-lowest text-light-on-surface border border-ink-border hover:bg-mondrian-yellow-tint">
+              <span class="material-symbols-outlined text-[15px]" aria-hidden="true">add</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">加入我的申請</span>
+            </button>
+          </footer>
+        </article>
+
+        <article data-region="taoyuan" data-condition="residency-6m" class="overview-card bg-light-surface-container-lowest rounded-md border-2 border-ink-border p-4 flex flex-col gap-2">
+          <header class="flex flex-col gap-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm bg-mondrian-yellow text-on-mondrian-yellow px-2 py-0.5 rounded-sm border border-ink-border">桃園市</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm bg-light-surface-container-low text-light-on-surface px-2 py-0.5 rounded-sm">設籍滿 6 個月</span>
+              </div>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-mondrian-blue tabular-nums whitespace-nowrap">NT$ 39,000</span>
+            </div>
+            <h2 data-design-text-token="title-md" class="font-title text-title-md">生育津貼 ＋ 好孕專車乘車金</h2>
+          </header>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">條件：設籍桃園市滿 6 個月，第一胎補助 $30,000 另加孕婦乘車金 $9,000。</p>
+          <footer class="pt-2 border-t border-light-outline-variant flex items-center justify-end">
+            <button type="button" onclick="switchMainMode(&#39;my&#39;)" class="inline-flex items-center gap-1 px-3 py-1.5 rounded bg-light-surface-container-lowest text-light-on-surface border border-ink-border hover:bg-mondrian-yellow-tint">
+              <span class="material-symbols-outlined text-[15px]" aria-hidden="true">add</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">加入我的申請</span>
+            </button>
+          </footer>
+        </article>
+
+        <article data-region="hsinchu" data-condition="no-wealth-cap" class="overview-card bg-light-surface-container-lowest rounded-md border-2 border-ink-border p-4 flex flex-col gap-2">
+          <header class="flex flex-col gap-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm bg-mondrian-yellow text-on-mondrian-yellow px-2 py-0.5 rounded-sm border border-ink-border">新竹市</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm bg-success-tint text-on-success-tint px-2 py-0.5 rounded-sm">不排富</span>
+              </div>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-mondrian-blue tabular-nums whitespace-nowrap">NT$ 61,000</span>
+            </div>
+            <h2 data-design-text-token="title-md" class="font-title text-title-md">新竹市凍卵補助 ＋ 生育津貼</h2>
+          </header>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">條件：25–40 歲設籍女性享凍卵最高 $31,000，搭配第一胎生育津貼 $30,000。</p>
+          <footer class="pt-2 border-t border-light-outline-variant flex items-center justify-end">
+            <button type="button" onclick="switchMainMode(&#39;my&#39;)" class="inline-flex items-center gap-1 px-3 py-1.5 rounded bg-light-surface-container-lowest text-light-on-surface border border-ink-border hover:bg-mondrian-yellow-tint">
+              <span class="material-symbols-outlined text-[15px]" aria-hidden="true">add</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">加入我的申請</span>
+            </button>
+          </footer>
+        </article>
+
+        <article data-region="taichung" data-condition="residency-6m" class="overview-card bg-light-surface-container-lowest rounded-md border-2 border-ink-border p-4 flex flex-col gap-2">
+          <header class="flex flex-col gap-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm bg-mondrian-yellow text-on-mondrian-yellow px-2 py-0.5 rounded-sm border border-ink-border">台中市</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm bg-light-surface-container-low text-light-on-surface px-2 py-0.5 rounded-sm">設籍滿 6 個月</span>
+              </div>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-mondrian-blue tabular-nums whitespace-nowrap">$20,000 + 月補</span>
+            </div>
+            <h2 data-design-text-token="title-md" class="font-title text-title-md">台中市生育津貼 ＋ 準公托加碼</h2>
+          </header>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">條件：設籍台中市滿 180 日，送托準公共托嬰中心每月再享地方托育加碼。</p>
+          <footer class="pt-2 border-t border-light-outline-variant flex items-center justify-end">
+            <button type="button" onclick="switchMainMode(&#39;my&#39;)" class="inline-flex items-center gap-1 px-3 py-1.5 rounded bg-light-surface-container-lowest text-light-on-surface border border-ink-border hover:bg-mondrian-yellow-tint">
+              <span class="material-symbols-outlined text-[15px]" aria-hidden="true">add</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">加入我的申請</span>
+            </button>
+          </footer>
+        </article>
+
+        <article data-region="kaohsiung" data-condition="no-wealth-cap" class="overview-card bg-light-surface-container-lowest rounded-md border-2 border-ink-border p-4 flex flex-col gap-2">
+          <header class="flex flex-col gap-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm bg-mondrian-yellow text-on-mondrian-yellow px-2 py-0.5 rounded-sm border border-ink-border">高雄市</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm bg-success-tint text-on-success-tint px-2 py-0.5 rounded-sm">不排富</span>
+              </div>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-mondrian-blue tabular-nums whitespace-nowrap">NT$ 30,000</span>
+            </div>
+            <h2 data-design-text-token="title-md" class="font-title text-title-md">生育津貼 / 坐月子到宅服務</h2>
+          </header>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">條件：設籍高雄市滿 1 年，可選擇領取 $30,000 生育津貼或折抵到宅坐月子服務。</p>
+          <footer class="pt-2 border-t border-light-outline-variant flex items-center justify-end">
+            <button type="button" onclick="switchMainMode(&#39;my&#39;)" class="inline-flex items-center gap-1 px-3 py-1.5 rounded bg-light-surface-container-lowest text-light-on-surface border border-ink-border hover:bg-mondrian-yellow-tint">
+              <span class="material-symbols-outlined text-[15px]" aria-hidden="true">add</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">加入我的申請</span>
+            </button>
+          </footer>
+        </article>
+
+      </section>
+    </main>
+
+    <!-- Shared Bottom Navigation -->
+    <nav aria-label="主要導覽" class="fixed bottom-0 left-0 right-0 max-w-md mx-auto z-30 bg-light-surface-container-lowest border-t-2 border-ink-border grid grid-cols-4">
+      <a href="../home-overview/HomeOverview.html" class="py-2.5 px-1 flex flex-col items-center justify-center gap-0.5 text-light-on-surface border-r border-light-outline-variant hover:bg-light-surface-container-low">
+        <span class="material-symbols-outlined text-[20px]">home</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">首頁</span>
+      </a>
+      <a href="../blueprint-ledger/BlueprintLedger.html" class="py-2.5 px-1 flex flex-col items-center justify-center gap-0.5 text-light-on-surface border-r border-light-outline-variant hover:bg-light-surface-container-low">
+        <span class="material-symbols-outlined text-[20px]">account_balance_wallet</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">藍圖賬本</span>
+      </a>
+      <a href="../subsidy-tracker/SubsidyTracker.html" aria-current="page" class="py-2.5 px-1 flex flex-col items-center justify-center gap-0.5 bg-mondrian-blue text-on-mondrian-blue border-r border-ink-border">
+        <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;">checklist</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">補助清單</span>
+      </a>
+      <a href="../my-profile/MyProfile.html" class="py-2.5 px-1 flex flex-col items-center justify-center gap-0.5 text-light-on-surface hover:bg-light-surface-container-low">
+        <span class="material-symbols-outlined text-[20px]">person</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">我</span>
+      </a>
+    </nav>
+
+  </div>
+
+  <script>
+    let currentRegion = 'all';
+    let currentCondition = 'all';
+
+    function switchMainMode(mode) {
+      const myPanel = document.getElementById('mode-panel-my');
+      const ovPanel = document.getElementById('mode-panel-overview');
+      const tabMy = document.getElementById('mode-tab-my');
+      const tabOv = document.getElementById('mode-tab-overview');
+      const filterBtn = document.getElementById('filter-toggle-btn');
+      const locPill = document.getElementById('header-loc-pill');
+      const notifBtn = document.getElementById('header-notif-btn');
+      const filterPanel = document.getElementById('filter-panel');
+
+      if (mode === 'my') {
+        myPanel.classList.remove('hidden');
+        ovPanel.classList.add('hidden');
+        tabMy.setAttribute('aria-selected', 'true');
+        tabOv.setAttribute('aria-selected', 'false');
+        tabMy.classList.add('bg-mondrian-blue', 'text-on-mondrian-blue');
+        tabMy.classList.remove('bg-light-surface-container-lowest', 'text-light-on-surface');
+        tabOv.classList.remove('bg-mondrian-blue', 'text-on-mondrian-blue');
+        tabOv.classList.add('bg-light-surface-container-lowest', 'text-light-on-surface');
+        filterBtn.classList.add('hidden');
+        filterPanel.classList.add('hidden');
+        locPill.classList.remove('hidden');
+        notifBtn.classList.remove('hidden');
+      } else {
+        ovPanel.classList.remove('hidden');
+        myPanel.classList.add('hidden');
+        tabOv.setAttribute('aria-selected', 'true');
+        tabMy.setAttribute('aria-selected', 'false');
+        tabOv.classList.add('bg-mondrian-blue', 'text-on-mondrian-blue');
+        tabOv.classList.remove('bg-light-surface-container-lowest', 'text-light-on-surface');
+        tabMy.classList.remove('bg-mondrian-blue', 'text-on-mondrian-blue');
+        tabMy.classList.add('bg-light-surface-container-lowest', 'text-light-on-surface');
+        filterBtn.classList.remove('hidden');
+        locPill.classList.add('hidden');
+        notifBtn.classList.add('hidden');
+      }
+    }
+
+    function filterStatus(btn, status) {
+      document.querySelectorAll('.status-tab').forEach(el => {
+        el.setAttribute('aria-selected', 'false');
+        el.classList.remove('bg-mondrian-blue', 'text-on-mondrian-blue');
+        el.classList.add('bg-light-surface-container-lowest', 'text-light-on-surface');
+      });
+      btn.setAttribute('aria-selected', 'true');
+      btn.classList.remove('bg-light-surface-container-lowest', 'text-light-on-surface');
+      btn.classList.add('bg-mondrian-blue', 'text-on-mondrian-blue');
+
+      document.querySelectorAll('.tracker-card').forEach(card => {
+        if (card.dataset.status === status) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    }
+
+    function toggleFilterPanel() {
+      const panel = document.getElementById('filter-panel');
+      const btn = document.getElementById('filter-toggle-btn');
+      const isHidden = panel.classList.contains('hidden');
+      if (isHidden) {
+        panel.classList.remove('hidden');
+        btn.setAttribute('aria-expanded', 'true');
+      } else {
+        panel.classList.add('hidden');
+        btn.setAttribute('aria-expanded', 'false');
+      }
+    }
+
+    function setRegionFilter(btn, region, label) {
+      currentRegion = region;
+      document.querySelectorAll('.reg-opt').forEach(el => {
+        el.classList.remove('bg-mondrian-blue', 'text-on-mondrian-blue', 'border-2');
+        el.classList.add('bg-light-surface-container-lowest', 'text-light-on-surface', 'border');
+      });
+      btn.classList.remove('bg-light-surface-container-lowest', 'text-light-on-surface', 'border');
+      btn.classList.add('bg-mondrian-blue', 'text-on-mondrian-blue', 'border-2');
+      document.getElementById('active-region-badge').textContent = '地區：' + label;
+      applyFilters();
+    }
+
+    function setConditionFilter(btn, cond, label) {
+      currentCondition = cond;
+      document.querySelectorAll('.cond-opt').forEach(el => {
+        el.classList.remove('bg-mondrian-yellow', 'text-on-mondrian-yellow', 'border-2');
+        el.classList.add('bg-light-surface-container-lowest', 'text-light-on-surface', 'border');
+      });
+      btn.classList.remove('bg-light-surface-container-lowest', 'text-light-on-surface', 'border');
+      btn.classList.add('bg-mondrian-yellow', 'text-on-mondrian-yellow', 'border-2');
+      document.getElementById('active-cond-badge').textContent = '條件：' + label;
+      applyFilters();
+    }
+
+    function applyFilters() {
+      let visibleCount = 0;
+      document.querySelectorAll('.overview-card').forEach(card => {
+        const regMatch = currentRegion === 'all' || card.dataset.region === currentRegion || card.dataset.region === 'all';
+        const condMatch = currentCondition === 'all' || card.dataset.condition === currentCondition;
+        if (regMatch && condMatch) {
+          card.classList.remove('hidden');
+          visibleCount++;
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+      document.getElementById('result-count').textContent = visibleCount + ' 筆';
+    }
+
+    if (window.location.search.includes('mode=overview')) {
+      switchMainMode('overview');
+    }
+  </script>
+
+
+</body></html>
