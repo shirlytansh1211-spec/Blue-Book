@@ -18,6 +18,7 @@ import {
   LifeStage,
   NotificationItem,
   PreRelocationCheckItem,
+  RegionSubsidyDetailItem,
   RouteId,
   SupportMessage,
   TrackedSubsidy,
@@ -43,6 +44,8 @@ interface AppState {
 }
 
 interface AppContextValue extends AppState {
+  selectedRegionKey: string;
+  openRegionDetail: (cityKey: string) => void;
   navigate: (route: RouteId) => void;
   goBack: () => void;
   setStage: (stage: LifeStage) => void;
@@ -53,6 +56,7 @@ interface AppContextValue extends AppState {
   addSoloLedgerEntry: (entry: Omit<LedgerEntryItem, 'id' | 'dateGroupLabel'>) => void;
   toggleChecklistDoc: (subsidyId: string, docId: string) => void;
   addTrackedFromOverview: (overviewId: string) => void;
+  addTrackedItemFromRegion: (regionName: string, item: RegionSubsidyDetailItem) => void;
   markSubsidySubmitted: (subsidyId: string) => void;
   markSoloSubsidySubmitted: (subsidyId: string) => void;
   markAllNotificationsRead: () => void;
@@ -152,6 +156,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   });
 
   const [routeHistory, setRouteHistory] = useState<RouteId[]>(['home']);
+  const [selectedRegionKey, setSelectedRegionKey] = useState<string>('taoyuan');
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
   const route = routeHistory[routeHistory.length - 1] ?? 'home';
@@ -187,6 +192,11 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       if (prev.length <= 1) return ['home'];
       return prev.slice(0, -1);
     });
+  };
+
+  const openRegionDetail = (cityKey: string) => {
+    setSelectedRegionKey(cityKey);
+    navigate('region-detail');
   };
 
   const setStage = (stage: LifeStage) => {
@@ -292,6 +302,69 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       trackedSubsidies: [newTracked, ...prev.trackedSubsidies],
     }));
     showToast(`已將「${regional.title}」加入待申請清單`);
+  };
+
+  const addTrackedItemFromRegion = (regionName: string, item: RegionSubsidyDetailItem) => {
+    if (!persisted.profile.partnerBound) {
+      const existingSolo = persisted.soloTrackedSubsidies.find((s) => s.overviewId === item.id);
+      if (existingSolo) {
+        showToast(`「${item.title}」已在您的個人申請清單中`);
+        return;
+      }
+      const newSolo: TrackedSubsidy = {
+        id: `strk-${Date.now()}`,
+        overviewId: item.id,
+        status: 'todo',
+        badgeText: `${regionName} · ${item.categoryTag}`,
+        badgeTone: item.tone,
+        title: item.title,
+        amountLabel: item.amountLabel,
+        amountValue: item.amountValue,
+        description: item.conditions.join('；'),
+        checklist: [
+          { id: `schk-${Date.now()}-1`, label: '申請人身分證與存摺封面', checked: true },
+          { id: `schk-${Date.now()}-2`, label: '設籍或租賃證明文件', checked: false },
+        ],
+        footerNote: `${item.authority}受理`,
+        actionLabel: '前往線上申請',
+        actionRoute: 'subsidy-apply',
+      };
+      setPersisted((prev) => ({
+        ...prev,
+        soloTrackedSubsidies: [newSolo, ...prev.soloTrackedSubsidies],
+      }));
+      showToast(`已將「${item.title}」加入個人補助清單`);
+      return;
+    }
+
+    const existing = persisted.trackedSubsidies.find((s) => s.overviewId === item.id);
+    if (existing) {
+      showToast(`「${item.title}」已在您的申請清單中`);
+      return;
+    }
+    const newTracked: TrackedSubsidy = {
+      id: `trk-${Date.now()}`,
+      overviewId: item.id,
+      status: 'todo',
+      badgeText: `${regionName} · ${item.categoryTag}`,
+      badgeTone: item.tone,
+      title: item.title,
+      amountLabel: item.amountLabel,
+      amountValue: item.amountValue,
+      description: item.conditions.join('；'),
+      checklist: [
+        { id: `chk-${Date.now()}-1`, label: '戶口名簿或戶籍謄本', checked: true },
+        { id: `chk-${Date.now()}-2`, label: '申請人身分證與存摺封面', checked: false },
+      ],
+      footerNote: `${item.authority}受理`,
+      actionLabel: '前往線上申請',
+      actionRoute: 'subsidy-apply',
+    };
+    setPersisted((prev) => ({
+      ...prev,
+      trackedSubsidies: [newTracked, ...prev.trackedSubsidies],
+    }));
+    showToast(`已將「${item.title}」加入待申請清單`);
   };
 
   const markSubsidySubmitted = (subsidyId: string) => {
@@ -498,6 +571,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       value={{
         route,
         ...persisted,
+        selectedRegionKey,
+        openRegionDetail,
         toastMessage,
         navigate,
         goBack,
@@ -509,6 +584,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         addSoloLedgerEntry,
         toggleChecklistDoc,
         addTrackedFromOverview,
+        addTrackedItemFromRegion,
         markSubsidySubmitted,
         markSoloSubsidySubmitted,
         markAllNotificationsRead,

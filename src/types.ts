@@ -9,6 +9,7 @@ export type RouteId =
   | 'partner-hospitals'
   | 'notifications'
   | 'region-compare'
+  | 'region-detail'
   | 'city-comparison'
   | 'relocation-calc'
   | 'document-vault'
@@ -151,6 +152,35 @@ export interface VaultDocument {
   ready: boolean;
   updatedAt: string;
   requiredFor: string[];
+}
+
+export interface RegionSubsidyDetailItem {
+  id: string;
+  title: string;
+  authority: string;
+  categoryTag: string;
+  tone: 'red' | 'blue' | 'yellow' | 'success';
+  amountLabel: string;
+  amountValue: number;
+  conditions: string[];
+}
+
+export interface TaiwanRegionProfile {
+  key: string;
+  name: string;
+  shortName: string;
+  zone: 'north' | 'central' | 'south' | 'east';
+  zoneLabel: '北北基桃竹' | '苗中彰投' | '雲嘉南高屏' | '宜花東離島';
+  firstYearTotal: number;
+  shortTotal: string;
+  soloYearlyTotal: number;
+  soloShortTotal: string;
+  soloMonthlyRent: string;
+  residencyLabel: string;
+  highlight: string;
+  featuredTag?: string;
+  subsidies: RegionSubsidyDetailItem[];
+  soloSubsidies: RegionSubsidyDetailItem[];
 }
 
 export interface CityCompareData {

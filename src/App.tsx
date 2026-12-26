@@ -25,6 +25,7 @@ import {
   PartnerUnbindScreen,
 } from './screens/PartnerScreens';
 import { RegionCompareScreen } from './screens/RegionCompareScreen';
+import { RegionDetailScreen } from './screens/RegionDetailScreen';
 import { RelocationCalcScreen } from './screens/RelocationCalcScreen';
 import { InAppPrivacyPolicyScreen, SettingsScreen } from './screens/SettingsScreen';
 import { SubsidyApplyScreen } from './screens/SubsidyApplyScreen';
@@ -55,6 +56,8 @@ function ScreenRouter() {
       return <NotificationsScreen />;
     case 'region-compare':
       return <RegionCompareScreen />;
+    case 'region-detail':
+      return <RegionDetailScreen />;
     case 'city-comparison':
       return <CityComparisonScreen />;
     case 'relocation-calc':
