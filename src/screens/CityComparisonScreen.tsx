@@ -392,7 +392,7 @@ export function CityComparisonScreen() {
 
         <div className="grid grid-cols-3 border-b border-light-outline-variant items-center">
           <div className="p-3 border-r border-light-outline-variant">
-            <span className="font-label text-label-md">新婚租屋補貼</span>
+            <span className="font-label text-label-md">伴侶租屋補貼</span>
           </div>
           <div className="p-3 border-r border-light-outline-variant text-center">
             <span className="font-mono text-mono-md tabular-nums">{a.rentSub}</span>

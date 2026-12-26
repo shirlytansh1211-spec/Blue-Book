@@ -174,7 +174,7 @@ export function SubsidyApplyScreen() {
         <div className="flex items-center justify-between gap-2">
           <span className="font-label text-label-md opacity-90">內政部國土管理署線上受理</span>
           <span className="font-label text-label-sm bg-mondrian-yellow text-on-mondrian-yellow px-2 py-0.5 rounded-sm border border-ink-border shrink-0">
-            新婚 1.3 倍加碼
+            伴侶 1.3 倍加碼
           </span>
         </div>
         <p className="font-display text-display-lg-mobile tabular-nums">$6,500 / 月</p>
@@ -226,7 +226,7 @@ export function SubsidyApplyScreen() {
         <ol className="list-decimal pl-5 flex flex-col gap-1.5 font-body text-body-md text-light-on-surface-variant">
           <li>進入「內政部 300 億元中央擴大租金補貼」專區。</li>
           <li>使用健保卡卡號或自然人憑證完成身分驗證。</li>
-          <li>上傳租約影本與存摺封面，確認「新婚加碼」欄位已勾選。</li>
+          <li>上傳租約影本與存摺封面，確認「伴侶加碼」欄位已勾選。</li>
         </ol>
       </section>
 

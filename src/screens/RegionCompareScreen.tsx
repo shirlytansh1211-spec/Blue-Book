@@ -715,7 +715,7 @@ export function RegionCompareScreen() {
               </p>
             </div>
             <div>
-              <span className="font-label text-label-sm text-light-on-surface-variant">新婚租屋補貼</span>
+              <span className="font-label text-label-sm text-light-on-surface-variant">伴侶租屋補貼</span>
               <p className="font-mono text-mono-md text-light-on-surface tabular-nums">{selectedCity.rent}</p>
             </div>
           </div>

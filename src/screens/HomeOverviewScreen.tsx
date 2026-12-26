@@ -18,7 +18,7 @@ export function HomeOverviewScreen() {
   );
 
   const stageTabs: { key: LifeStage; label: string }[] = [
-    { key: 'newlywed', label: '新婚規劃' },
+    { key: 'newlywed', label: '伴侶規劃' },
     { key: 'pregnant', label: '懷孕待產' },
     { key: 'parent', label: '已有新生兒' },
   ];

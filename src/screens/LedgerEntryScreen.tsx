@@ -280,7 +280,7 @@ export function LedgerEntryScreen() {
       header={
         <ContextualHeader
           title="記一筆"
-          subtitle="記錄伴侶收支或補助入帳"
+          subtitle="記錄伴侶日常支出與收入"
           backAriaLabel="返回藍圖賬本"
           onBack={() => navigate('ledger')}
           rightSlot={
@@ -311,7 +311,7 @@ export function LedgerEntryScreen() {
           <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
             north_east
           </span>
-          <span className="font-label text-label-lg">婚育支出</span>
+          <span className="font-label text-label-lg">支出</span>
         </button>
 
         <button
@@ -333,7 +333,7 @@ export function LedgerEntryScreen() {
           <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
             south_west
           </span>
-          <span className="font-label text-label-lg">補助入帳</span>
+          <span className="font-label text-label-lg">收入</span>
         </button>
       </div>
 
@@ -353,7 +353,7 @@ export function LedgerEntryScreen() {
                 : 'bg-mondrian-blue-tint text-on-mondrian-blue-tint border border-ink-border'
             }`}
           >
-            {entryType === 'expense' ? '支出項目' : '補助入帳'}
+            {entryType === 'expense' ? '支出' : '收入'}
           </span>
         </div>
 

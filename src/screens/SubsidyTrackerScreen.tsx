@@ -18,7 +18,7 @@ const CONDITION_OPTIONS = [
   { key: 'no-wealth-cap', label: '不排富' },
   { key: 'residency-6m', label: '設籍滿 6 個月' },
   { key: 'residency-10m', label: '設籍滿 10 個月' },
-  { key: 'newlywed-rent', label: '新婚 / 租屋' },
+  { key: 'newlywed-rent', label: '伴侶 / 租屋' },
 ];
 
 export function SubsidyTrackerScreen({ initialMode = 'my' }: { initialMode?: 'my' | 'overview' }) {
