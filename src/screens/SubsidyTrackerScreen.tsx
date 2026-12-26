@@ -6,11 +6,15 @@ import { TrackerStatus } from '../types';
 
 const REGION_OPTIONS = [
   { key: 'all', label: '全台灣' },
+  { key: 'keelung', label: '基隆市' },
   { key: 'taipei', label: '台北市' },
+  { key: 'newtaipei', label: '新北市' },
   { key: 'taoyuan', label: '桃園市' },
   { key: 'hsinchu', label: '新竹市' },
   { key: 'taichung', label: '台中市' },
+  { key: 'tainan', label: '台南市' },
   { key: 'kaohsiung', label: '高雄市' },
+  { key: 'hualien', label: '花蓮縣' },
 ];
 
 const CONDITION_OPTIONS = [
