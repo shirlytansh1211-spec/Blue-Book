@@ -115,8 +115,13 @@ export interface SoloOverviewSubsidy {
   actionRoute?: RouteId;
 }
 
+export type HospitalZone = 'north' | 'hsinchu-taoyuan' | 'central' | 'south' | 'east-islands';
+
 export interface HospitalItem {
   id: string;
+  cityKey: string;
+  cityName: string;
+  zone: HospitalZone;
   district: string;
   tag: string;
   tagTone: 'yellow' | 'success';

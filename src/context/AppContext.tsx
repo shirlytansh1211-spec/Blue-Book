@@ -46,6 +46,9 @@ interface AppState {
 interface AppContextValue extends AppState {
   selectedRegionKey: string;
   openRegionDetail: (cityKey: string) => void;
+  hospitalCityFilter: string;
+  setHospitalCityFilter: (cityKey: string) => void;
+  openPartnerHospitals: (cityKey?: string) => void;
   navigate: (route: RouteId) => void;
   goBack: () => void;
   setStage: (stage: LifeStage) => void;
@@ -157,6 +160,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 
   const [routeHistory, setRouteHistory] = useState<RouteId[]>(['home']);
   const [selectedRegionKey, setSelectedRegionKey] = useState<string>('taoyuan');
+  const [hospitalCityFilter, setHospitalCityFilter] = useState<string>('all');
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
   const route = routeHistory[routeHistory.length - 1] ?? 'home';
@@ -197,6 +201,11 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const openRegionDetail = (cityKey: string) => {
     setSelectedRegionKey(cityKey);
     navigate('region-detail');
+  };
+
+  const openPartnerHospitals = (cityKey?: string) => {
+    setHospitalCityFilter(cityKey ?? 'all');
+    navigate('partner-hospitals');
   };
 
   const setStage = (stage: LifeStage) => {
@@ -573,6 +582,9 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         ...persisted,
         selectedRegionKey,
         openRegionDetail,
+        hospitalCityFilter,
+        setHospitalCityFilter,
+        openPartnerHospitals,
         toastMessage,
         navigate,
         goBack,
